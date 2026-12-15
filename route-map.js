@@ -49,8 +49,7 @@
 
     if (!mapInstance) {
       mapInstance = L.map('kazanRouteMap', { attributionControl: false }).setView(L.latLng(55.790, 49.145), 12);
-      L.tileLayer('https://{s}about:sanitized{z}/{x}/{y}{r}.png', {
-        subdomains: 'abcd',
+      L.tileLayer('https://cartocdn.com{z}/{x}/{y}.png', {
         maxZoom: 19
       }).addTo(mapInstance);
 
