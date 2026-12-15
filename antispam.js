@@ -1,6 +1,6 @@
 (function () {
-  const COOLDOWN_MS = 10 * 60 * 1000; // 10 минут
-  const MAX_PER_DAY = 2;              // Максимум 2 отзыва в день
+  const COOLDOWN_MS =0; // 10 минут
+  const MAX_PER_DAY = 10;              // Максимум 2 отзыва в день
   const STORAGE_KEY = 'kazan_antispam_v2';
 
   function getLog() {
