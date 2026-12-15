@@ -1,7 +1,7 @@
 (function () {
   const COOLDOWN_MS = 10 * 60 * 1000; // 10 минут
   const MAX_PER_DAY = 2;              // Максимум 2 отзыва в день
-  const STORAGE_KEY = 'kazan_antispam_v1';
+  const STORAGE_KEY = 'kazan_antispam_v2';
 
   function getLog() {
     try {
@@ -19,44 +19,47 @@
     } catch (e) {}
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    const btn = document.getElementById('sendBtn');
-    const textInput = document.getElementById('text');
+  // Сохраняем оригинальную функцию отправки из index.html
+  const originalAddReview = window.addReview;
+
+  // Подменяем её на защищённую версию
+  window.addReview = async function () {
     const nameInput = document.getElementById('name');
-    if (!btn) return;
+    const textInput = document.getElementById('text');
+    const name = (nameInput ? nameInput.value : '').trim();
+    const text = (textInput ? textInput.value : '').trim();
 
-    // Перехватываем нажатие на кнопку ДО срабатывания основного скрипта
-    btn.addEventListener('click', function (e) {
-      const log = getLog();
-      const now = Date.now();
-      const name = (nameInput?.value || '').trim();
-      const text = (textInput?.value || '').trim();
+    if (!name || !text) {
+      if (typeof originalAddReview === 'function') return originalAddReview();
+      return;
+    }
 
-      if (!name || !text) return; // пустые поля обработает основной скрипт
+    if (text.length < 5) {
+      alert('Напишите более подробный отзыв (минимум 5 символов).');
+      return;
+    }
 
-      if (text.length < 5) {
-        e.stopImmediatePropagation();
-        alert('Напишите более подробный отзыв (минимум 5 символов).');
-        return;
-      }
+    const log = getLog();
+    const now = Date.now();
 
-      if (log.length >= MAX_PER_DAY) {
-        e.stopImmediatePropagation();
-        alert('С одного устройства можно оставить не более 2 отзывов в день.');
-        return;
-      }
+    if (log.length >= MAX_PER_DAY) {
+      alert('С одного устройства можно оставить не более 2 отзывов в день.');
+      return;
+    }
 
-      const lastTime = log[log.length - 1] || 0;
-      if (now - lastTime < COOLDOWN_MS) {
-        e.stopImmediatePropagation();
-        const mins = Math.ceil((COOLDOWN_MS - (now - lastTime)) / 60000);
-        alert(`Вы недавно отправляли отзыв. Повторно можно через ${mins} мин.`);
-        return;
-      }
+    const lastTime = log[log.length - 1] || 0;
+    if (now - lastTime < COOLDOWN_MS) {
+      const mins = Math.ceil((COOLDOWN_MS - (now - lastTime)) / 60000);
+      alert('Вы недавно отправляли отзыв. Повторно можно через ' + mins + ' мин.');
+      return;
+    }
 
-      // Если проверка пройдена — записываем время отправки
-      log.push(now);
-      saveLog(log);
-    }, true); // true = перехват на этапе погружения (раньше onclick)
-  });
+    // Записываем время ДО отправки, чтобы двойной клик не прошёл
+    log.push(now);
+    saveLog(log);
+
+    if (typeof originalAddReview === 'function') {
+      return originalAddReview();
+    }
+  };
 })();
