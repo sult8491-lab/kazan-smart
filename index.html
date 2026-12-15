@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
 <title>Учёные и учителя Казани</title>
 <style>
 :root{--green:#1e7a4c;--green-dark:#145c38;--red:#c8102e;--gold:#d4a017;--bg:#f5f7f5;--text:#1f2937;--muted:#6b7280;--white:#fff;--radius:14px}
@@ -43,8 +44,8 @@ section{padding:26px 0;scroll-margin-top:70px}
 #heroView{display:none}
 #heroView.active{display:block}
 .hero-card{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start;padding:20px;background:#fff;border-radius:var(--radius);box-shadow:0 2px 10px rgba(0,0,0,.08);border-left:6px solid var(--green);border-top:3px solid var(--gold)}
-.hero-card .portrait-box{width:100%;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(135deg,#e8f5ee,#f5e6c8);border:2px solid var(--gold);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--green-dark);font-size:13px;text-align:center}
-.hero-card .portrait-box img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-card .portrait-box{width:100%;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(135deg,#e8f5ee,#f5e6c8);border:2px solid var(--gold);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--green-dark);font-size:14px;font-weight:600;text-align:center;padding:10px}
+.hero-card .portrait-box img{width:100%;height:100%;object-fit:cover;display:block;border-radius:8px}
 .hero-card h3{font-size:20px;color:var(--green-dark);margin-bottom:4px}
 .hero-card .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
 .hero-card .desc{font-size:15px;color:#374151}
@@ -162,49 +163,51 @@ footer{background:var(--green-dark);color:#d6e8de;padding:22px 0;text-align:cent
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbw7KtJpc5u6WPtXU58puEiv-YFb6n-dz3NkRXtNX7fDLnxBiBJUECINQIRtE_TPdptBWQ/exec';
 
+// Прямые публичные ссылки на портреты с Викисклада (Wikimedia Commons), которые открываются без авторизации и блокировок:
 const mediaData = {
   lobachevsky: {
-    photo: "https://sites.google.com/sitesv-images-rt/APXyLQeWCUTyGZuj56ljL7adQ2YeL5DP3flOQSni4e-e07Kq4SdmUUlgmo-b3_eQ-fdDbsfuv_91rx_oNOer_1dIW9HdGDUJ5haoOC9dYcef9cv6SLrihDX1crzAxLnOIwBg3u4c9mR7UbDW3i7z-XQczNmZf5JJVznmcBB8EObBpBYYcBiNlX4wajk_fdDG_QkrR3GF-YHfuz9-jRWLfIzL5Vq6ejy_UMTMed9USeDW=w1280",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Lobachevsky.jpg?width=500",
     pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.119819%2C55.792030&mode=usermaps&panorama%5Bdirection%5D=129.096452%2C-17.998250&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.120066%2C55.792309&panorama%5Bspan%5D=101.079272%2C60.000000&source=constructorLink&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=20"
   },
   butlerov: {
-    photo: "https://sites.google.com/sitesv-images-rt/APXyLQe6JdaRqNkQWvP9P5NCicEiGPRJAPZJvbaQmo46NdHulEz9k61IuFn6O_ZrqC39fmyuQ-JmASLHOJWRT07TUIZZDapPUgUX2iKLoQHjrtwYedEEiT730Cb44Cr8yTCXDZme49GD-5c1w2NWX6VlxtnNHcJIMO2UXCQqs0Yq4INOtosfmvULlLOVip5IeUXVZZuZddlqpcIcSX4T47UQ-L8Acd3jfXw2mnvNtqF8=w1280",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Portrait_of_A.M._Butlerov.jpg?width=500",
     pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.129287%2C55.787414&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCggyMzk5MTk3MxJ30KDQvtGB0YHQuNGPLCDQoNC10YHQv9GD0LHQu9C40LrQsCDQotCw0YLQsNGA0YHRgtCw0L0gKNCi0LDRgtCw0YDRgdGC0LDQvSksINCa0LDQt9Cw0L3RjCwg0YPQu9C40YbQsCDQkdGD0YLQu9C10YDQvtCy0LAiCg23h0RCFU8nX0I%2C&panorama%5Bdirection%5D=109.951624%2C7.265622&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.128799%2C55.787361&panorama%5Bspan%5D=101.079272%2C60.000000&source=constructorLink&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=19.86"
   },
   zinin: {
-    photo: "https://sites.google.com/sitesv-images-rt/APXyLQdplHKFQPm0SeEFgRshbHC6mkVWJcfZ_G21nJ32PnKwm4mpIT-Tysz7sEN-P4oQtja5NMWjECDDLWS8VJ4WquMHSJIy5jW01T8rOeXfzj9QsRTdepEJdcmvFKZBegSOPEHc_19WcAiHVQTOCmjZeB9Dy_7xF4BehAfuhQoIGpxkv_HTrauXpz6KBN62ujHi-PfOLXU_8jlWgfPNRfngtk6LlbC4GEt1E-jrv3IYAss=w1280",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Nikolai_Nikolajewitsch_Sinin.JPG?width=500",
     pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.156753%2C55.792049&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCggyMzk5MjQ4MhJx0KDQvtGB0YHQuNGPLCDQoNC10YHQv9GD0LHQu9C40LrQsCDQotCw0YLQsNGA0YHRgtCw0L0gKNCi0LDRgtCw0YDRgdGC0LDQvSksINCa0LDQt9Cw0L3RjCwg0YPQu9C40YbQsCDQl9C40L3QuNC90LAiCg1fn0RCFVQoX0I%2C&panorama%5Bdirection%5D=19.803657%2C-11.402648&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.156336%2C55.792099&panorama%5Bspan%5D=101.079272%2C60.000000&source=constructorLink&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=18.57"
   },
   bekhterev: {
-    photo: "https://sites.google.com/sitesv-images-rt/APXyLQepCD9FUZUzd-G02lBep38DBeUitf6N_NBQV3XBAqAcV0904kN_knR9xX9bImrT4LXtq7ovici_WN0zPrzep5bHKpvl3CTt_P5M2oh62uFcoQ9a0qKTFSZ7zeWJed94xLjOY37wViXeLOUSHFUCiEgJZxJ_mlWYXdtGxPrgY3sxLOoCGvESXXqPxyi4gIBhsrc8fVENorWEXeuae6gz5xJPylqomBDR3ZTSmT4a-gw=w1280",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Behterev-portrait.jpg?width=500",
     pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.143398%2C55.789847&mode=search&panorama%5Bdirection%5D=63.259837%2C0.574975&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.143460%2C55.789826&panorama%5Bspan%5D=101.079272%2C60.000000&sctx=ZAAAAAgCEAAaKAoSCb6h8Nk6lkhAEYrIsIo35ktAEhIJSKmEJ%2FT6cz8RRiV1ApoIWz8iBgABAgMEBSgKOABAiJ0GSAFiPHJlbGV2X3Bpbl9zdWJ0aXRsZV9tdWx0aWNsYXNzPXBpbl9zdWJ0aXRsZV9tdWx0aWNsYXNzX2ZtbF92M2oCcnWdAc3MzD2gAQCoAQC9ASkeiBLCARyC8u34A%2FrLjIuDAeT6sNLcBtXx2cFu377e84QHggI60L%2FRgdC40YXQuNGH0LXRgdC60LDRjyDQsdC%2B0LvRjNC90LjRhtCwINCx0LXRhdGC0LXRgNC10LLQsIoCAJICAjQzmgIMZGVza3RvcC1tYXBz&sll=49.143928%2C55.789847&source=constructorLink&sspn=0.001743%2C0.000948&text=%D0%BF%D1%81%D0%B8%D1%85%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B1%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D0%B0%20%D0%B1%D0%B5%D1%85%D1%82%D0%B5%D1%80%D0%B5%D0%B2%D0%B0&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=18.96"
   },
   arbuzov: {
-    photo: "https://sites.google.com/sitesv-images-rt/APXyLQc88iPzRuaQCwRYvVuZs2idwTa5osojd7CezXVQV-x0Ck1OJ3FINEhSS3J7-WY0iqqMt3jV66K4K1McjgOOJz0tsP3eu3uyRfVKLW_01VyCglohpLj4y7y9K6TMAmoc9JdLWFAmJcuA2VsLaRq2M49_K_ZjY7n8lMYxonGRJLx3kzg8WEUj_yr1kYONpkCyoqR1ksWEcnr4beffOL28HAJuLCeT-ZFB2XlaY1cQ=w1280",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/A._E._Arbuzov_1914.jpg?width=500",
     pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.187077%2C55.813900&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCgg1NjI5MjAwNBKLAdCg0L7RgdGB0LjRjywg0KDQtdGB0L_Rg9Cx0LvQuNC60LAg0KLQsNGC0LDRgNGB0YLQsNC9ICjQotCw0YLQsNGA0YHRgtCw0L0pLCDQmtCw0LfQsNC90YwsINGD0LvQuNGG0LAg0JDQutCw0LTQtdC80LjQutCwINCQ0YDQsdGD0LfQvtCy0LAsIDgiCg29vkRCFX1BX0I%2C&panorama%5Bdirection%5D=179.052714%2C8.225079&panorama%5Bfull%5D=true&panorama%5Bid%5D=1367150635_672584640_23_1720190461&panorama%5Bpoint%5D=49.186485%2C55.814230&panorama%5Bspan%5D=101.079272%2C60.000000&source=constructorLink&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=18.07"
   },
   zavoisky: {
-    photo: "https://sites.google.com/sitesv-images-rt/APXyLQfLm7W6438uKalJqtgR2RXv4QuBNyCxcdYxFcLYmZWiTPbAtCuQkrs1wO_4q4nx1eSkpuxKyG91KsJRcX3IJ3DeEOpvypkMCmbArRib-CgM2h7JEIBBRW7GDmshwXESUAKDI-U5rIRUhlcyuPmlU90UoxwVsWYD0M0Ht_N2uS24_2bUbfQZQXHP9BFoT09jPfThwqzUF3Z_MRy8o3by1gSYvXJngnAQyZsl2QFcrm4=w1280",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Zavoisky.JPG?width=500",
     pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.240954%2C55.758084&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCggyMzk5MTUyNhKMAdCg0L7RgdGB0LjRjywg0KDQtdGB0L_Rg9Cx0LvQuNC60LAg0KLQsNGC0LDRgNGB0YLQsNC9ICjQotCw0YLQsNGA0YHRgtCw0L0pLCDQmtCw0LfQsNC90YwsINGD0LvQuNGG0LAg0JDQutCw0LTQtdC80LjQutCwINCX0LDQstC-0LnRgdC60L7Qs9C-IgoNwO9EQhU6CF9C&panorama%5Bdirection%5D=52.235457%2C0.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.231457%2C55.757800&panorama%5Bspan%5D=101.079272%2C60.000000&source=constructorLink&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=17.77"
   },
   nasyri: {
-    photo: "https://sites.google.com/sitesv-images-rt/APXyLQdqMIZ5HJkJ4ZurYY99FmQy2l0W39pOHMsVlu0O-lyCgX2UOneO2EXj7HNdmUml2SzoQTDUuxJjMXdc3w8VBWWruzeNLLO6W-Wet61YBsqYkoghAgIVt0Q65K68qXXRAXCHwFV2t7IWT-czw4GBpGPAzvSEdv92qBi7z8X4en3NyL0vU34xrdgquvn9lT8AAoSC4TrTFjpedmZp3u-hJQ53T2NUpv_yBMaZ23D6=w1280",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Kayyum_Nasiri_1.jpg?width=500",
     pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.121255%2C55.775252&mode=poi&panorama%5Bdirection%5D=82.058067%2C7.670022&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.118179%2C55.780374&panorama%5Bspan%5D=120.096961%2C60.000000&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D171743559095&source=constructorLink&tab=gallery&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=20"
   },
   mardzhani: {
-    photo: "https://sites.google.com/sitesv-images-rt/APXyLQdsVC9NPG_P-OQg--yvNh0sDOKNrPBJNfFaMEIO1fkKK_yIfu-u8nFfGmFyUnH19Vo70BitOkFVf5_2bKu8U2XsJBr_z5Gj2g3pFmwMf_6n6iVeqdA0OOY96K2w2weLk-KAjrIRL6E_kT4koqQhCo_p6CoHZYCNFPu1QXl2nce2hvxQy3WjahM3fZ4D3SA5xpnN-b5Yfo3PT0ftc-wRPKcbvXgk0mTmameCk4wx=w1280",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A8%D0%B8%D0%B3%D0%B0%D0%B1%D1%83%D1%82%D0%B4%D0%B8%D0%BD_%D0%9C%D0%B0%D1%80%D0%B4%D0%B6%D0%B0%D0%BD%D0%B8.jpg?width=500",
     pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.121255%2C55.775252&mode=poi&panorama%5Bdirection%5D=82.058067%2C7.670022&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.118179%2C55.780374&panorama%5Bspan%5D=120.096961%2C60.000000&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D171743559095&source=constructorLink&tab=gallery&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=20"
   },
   tolstoy: {
-    photo: "https://sites.google.com/sitesv-images-rt/APXyLQcY1MQ7dCi631Q2UTbQAZX1Ev8oovLp07KstSlLhgF3kBXrrytBbK90oB0kfrHEAjwhN8sckV49EGd9TGsfTQZPz0PDVoHOEPCHcSfzTRlUQjE_HAGXZQiKVE1Gyjmz1XYJb6DY0KsIqiUTKjlCmeirNuqVa5q5ALAP-GaVGC_LNdO4tc07TwhmMIZkSYqYbDlXIh6UqFxgCLbyGh_eyDQjLXPZFisU29j5qk-oe6Q=w1280",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Leo_Tolstoy_1908_Portrait_(3x4_cropped).jpg?width=500",
     pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.139466%2C55.795310&mode=search&oid=56863471002&ol=biz&panorama%5Bdirection%5D=0.036977%2C-3.984495&panorama%5Bfull%5D=true&panorama%5Bid%5D=1366869490_672783128_23_1657513851&panorama%5Bpoint%5D=49.139354%2C55.795490&panorama%5Bspan%5D=120.096961%2C60.000000&source=constructorLink&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=19"
   },
   khalfin: {
-    photo: "https://sites.google.com/sitesv-images-rt/APXyLQdjdHR7djV4GHPAonk3H4pETjwqFpyPfSNyZTp6LEMZxcJV6Oxnbcd0JgMz7zI_yj-PHxhMuVP0mEBdxRl-dxrWDr2vIEsXsY2QUIh5p7AR1TFL3AUjV365PNH-Nf9HR80iEJEaFDAiYeWhhEKy8WRboZBHE3bpMXi3ReGIMmiDSEiFTPNoXYtcjx60NfrRpFLRf7N0CF2sAwQK1bYm5oIWj6eSc4qvN2qhZXwU=w1280",
+    // Прижизненного портрета И. Хальфина в открытых архивах нет, поэтому указана заглушка или ваша прямая ссылка с фотохостинга:
+    photo: "",
     pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.114343%2C55.797141&mode=whatshere&panorama%5Bdirection%5D=193.358722%2C16.489706&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.114255%2C55.797229&panorama%5Bspan%5D=120.096961%2C60.000000&tab=panorama&whatshere%5Bpoint%5D=49.114148%2C55.797048&whatshere%5Bzoom%5D=17&z=19.31"
   },
   ilminsky: {
-    photo: "https://sites.google.com/sitesv-images-rt/APXyLQeNXE6qHeSI_jSaLavdHr8fgdqAVbSoAMd3PTM5-qeOigRIguWeMHx1Ut5Rem2JJjgBQC7Q8byoMbxDQTfMjfOhF2h9nGnlxDkhn7Nhpslns-MxBjZfvprMZX5uXEfHPtzVVC9NnvUBdrPPF5cl4UdWAgBr4Uusdv_ysIjYGTEWvT4LvgncytRElZIGavyT3hihGnhyoe3-2CJude2fvTDLSEXxzLvrBvblOn-cZuo=w1280",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%98%D0%BB%D1%8C%D0%BC%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9,_%D0%9D%D0%B8%D0%BA%D0%BE%D0%BB%D0%B0%D0%B9_%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%B8%D1%87_(%D1%84%D0%BE%D1%82%D0%BE_1880-%D1%85_%D0%B3%D0%BE%D0%B4%D0%BE%D0%B2).jpg?width=500",
     pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.157929%2C55.791873&panorama%5Bdirection%5D=185.621083%2C13.828260&panorama%5Bfull%5D=true&panorama%5Bid%5D=1366978558_672818123_23_1658148419&panorama%5Bpoint%5D=49.157638%2C55.792185&panorama%5Bspan%5D=120.096961%2C60.000000&source=constructorLink&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=19"
   }
 };
@@ -339,8 +342,8 @@ function openHero(id) {
 
   const media = mediaData[id] || {};
   const photoHtml = media.photo
-    ? `<img src="${media.photo}" alt="${escapeHtml(h.name)}" loading="lazy" onerror="this.parentElement.textContent='${escapeHtml(h.name)}'">`
-    : `Портрет<br>${escapeHtml(h.name.split(' ')[0])}`;
+    ? `<img src="${media.photo}" alt="${escapeHtml(h.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='Портрет:<br>${escapeHtml(h.name)}'">`
+    : `Портрет:<br>${escapeHtml(h.name)}`;
 
   const panoHtml = media.pano
     ? `<div class="panorama-box"><iframe src="${media.pano}" allowfullscreen="true" loading="lazy"></iframe></div>`
