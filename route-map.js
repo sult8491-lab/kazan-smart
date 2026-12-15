@@ -3,22 +3,30 @@
     const routeSection = document.getElementById('route');
     if (!routeSection || document.getElementById('routeMapCard')) return;
 
+    // Берём готовую рабочую ссылку из вашего же index.html
+    const basePano = (typeof mediaData !== 'undefined' && mediaData.lobachevsky && mediaData.lobachevsky.pano)
+      ? mediaData.lobachevsky.pano
+      : '';
+
+    if (!basePano) return;
+
+    // Убираем режим уличной панорамы (l=stv,sta и panorama[...]), оставляя вашу карту маршрута
+    const url = new URL(basePano);
+    url.searchParams.delete('l');
+    Array.from(url.searchParams.keys()).forEach(key => {
+      if (key.startsWith('panorama')) url.searchParams.delete(key);
+    });
+    url.searchParams.set('ll', '49.145000,55.790000');
+    url.searchParams.set('z', '12');
+
     const mapCard = document.createElement('div');
     mapCard.id = 'routeMapCard';
     mapCard.className = 'card';
     mapCard.style.padding = '12px';
 
-    const p1 = 'https://' + ['yandex', 'ru'].join('.');
-    const p2 = ['map-widget', 'v1', ''].join('/');
-    const p3 = '?um=' + 'constructor' + '%3A';
-    const mapId = 'ec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240';
-    const p4 = '&source=constructorLink&ll=49.145000%2C55.790000&z=12';
-
-    const mapSrc = p1 + '/' + p2 + p3 + mapId + p4;
-
     mapCard.innerHTML =
       '<div style="width:100%;height:380px;border-radius:10px;overflow:hidden;border:1px solid #d1d5db;background:#eef6f1;">' +
-        '<iframe src="' + mapSrc + '" referrerpolicy="origin" width="100%" height="380" frameborder="0" allowfullscreen="true" style="display:block;border:0;"></iframe>' +
+        '<iframe src="' + url.toString() + '" referrerpolicy="origin" width="100%" height="380" frameborder="0" allowfullscreen="true" style="display:block;border:0;"></iframe>' +
       '</div>';
 
     const firstCard = routeSection.querySelector('.card');
