@@ -15,6 +15,7 @@
 
   function loadLeaflet(callback) {
     if (window.L) return callback();
+
     const css = document.createElement('link');
     css.rel = 'stylesheet';
     css.href = 'https://unpkg.com';
@@ -39,7 +40,7 @@
       mapCard.id = 'routeMapCard';
       mapCard.className = 'card';
       mapCard.style.padding = '12px';
-      mapCard.innerHTML = `<div id="kazanRouteMap" style="width:100%;height:360px;border-radius:10px;z-index:1;"></div>`;
+      mapCard.innerHTML = '<div id="kazanRouteMap" style="width:100%;height:360px;border-radius:10px;z-index:1;"></div>';
       const firstCard = routeSection.querySelector('.card');
       routeSection.insertBefore(mapCard, firstCard);
     }
@@ -61,27 +62,29 @@
     stopsCoords.forEach(s => {
       const icon = L.divIcon({
         className: '',
-        html: `<div style="width:26px;height:26px;background:#c8102e;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;border:2px solid #fff;box-shadow:0 0 0 2px #d4a017;">${s.num}</div>`,
+        html: '<div style="width:26px;height:26px;background:#c8102e;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;border:2px solid #fff;box-shadow:0 0 0 2px #d4a017;">' + s.num + '</div>',
         iconSize:,
         iconAnchor: [13, 13]
       });
 
       const title = isTt ? s.tt : s.ru;
       const btnLabel = isTt ? 'Карточканы ачу →' : 'Открыть карточку →';
-      const popupHtml = `
-        <div style="font-family:inherit;font-size:13px;">
-          <strong style="color:#145c38;display:block;margin-bottom:6px;">${title}</strong>
-          <button onclick="openHero('${s.id}')" style="background:#1e7a4c;color:#fff;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:12px;">${btnLabel}</button>
-        </div>
-      `;
+      const popupHtml =
+        '<div style="font-family:inherit;font-size:13px;">' +
+          '<strong style="color:#145c38;display:block;margin-bottom:6px;">' + title + '</strong>' +
+          '<button onclick="openHero(\'' + s.id + '\')" style="background:#1e7a4c;color:#fff;border:none;padding:5px 10px;border-radius:6px;cursor:pointer;font-size:12px;">' + btnLabel + '</button>' +
+        '</div>';
 
-      L.marker(s.coords, { icon }).bindPopup(popupHtml).addTo(markersLayer);
+      L.marker(s.coords, { icon: icon }).bindPopup(popupHtml).addTo(markersLayer);
     });
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  // Запускаем сразу, так как скрипт подключается в конце страницы
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => loadLeaflet(renderMap));
+  } else {
     loadLeaflet(renderMap);
-  });
+  }
 
   const origSetLang = window.setLang;
   window.setLang = function (lang) {
