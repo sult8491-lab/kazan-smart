@@ -18,12 +18,18 @@
 
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = 'https://cloudflare.com';
+    css.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
     document.head.appendChild(css);
 
     const script = document.createElement('script');
-    script.src = 'https://cloudflare.com';
+    script.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
     script.onload = callback;
+    script.onerror = function () {
+      const backup = document.createElement('script');
+      backup.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      backup.onload = callback;
+      document.head.appendChild(backup);
+    };
     document.head.appendChild(script);
   }
 
