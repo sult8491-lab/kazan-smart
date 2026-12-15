@@ -79,7 +79,6 @@
     });
   }
 
-  // Запускаем сразу, так как скрипт подключается в конце страницы
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => loadLeaflet(renderMap));
   } else {
