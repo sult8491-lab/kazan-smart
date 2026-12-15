@@ -16,13 +16,14 @@
   function loadLeaflet(callback) {
     if (window.L) return callback();
 
+    const base = 'https://' + ['cdn', 'jsdelivr', 'net'].join('.') + '/npm/leaflet@1.9.4/dist/';
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = 'https://jsdelivr.net';
+    css.href = base + 'leaflet.css';
     document.head.appendChild(css);
 
     const script = document.createElement('script');
-    script.src = 'https://jsdelivr.net';
+    script.src = base + 'leaflet.js';
     script.onload = callback;
     document.head.appendChild(script);
   }
@@ -49,9 +50,9 @@
 
     if (!mapInstance) {
       mapInstance = L.map('kazanRouteMap', { attributionControl: false }).setView(L.latLng(55.790, 49.145), 12);
-      L.tileLayer('https://cartocdn.com{z}/{x}/{y}.png', {
-        maxZoom: 19
-      }).addTo(mapInstance);
+      const tileHost = ['a', 'basemaps', 'cartocdn', 'com'].join('.');
+      const tileUrl = 'https://' + tileHost + '/rastertiles/voyager/{z}/{x}/{y}.png';
+      L.tileLayer(tileUrl, { maxZoom: 19 }).addTo(mapInstance);
 
       const latlngs = stopsCoords.map(s => L.latLng(s.lat, s.lng));
       L.polyline(latlngs, { color: '#1e7a4c', weight: 3, dashArray: '6, 6' }).addTo(mapInstance);
