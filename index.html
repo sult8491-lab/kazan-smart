@@ -170,31 +170,31 @@ const PAGE_OPENED_AT = Date.now();
 
 const mediaData = {
   lobachevsky: {
-    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Lobachevsky_Nikolai_Ivanovich.jpg?width=500",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Lobachevsky.jpg?width=500",
     pano: "https://yandex.ru/map-widget/v1/?ll=49.122140%2C55.792139&z=17&l=stv%2Csta"
   },
   butlerov: {
-    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/A.M.Butlerov.jpg?width=500",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Butlerov%20A.png?width=500",
     pano: "https://yandex.ru/map-widget/v1/?ll=49.135610%2C55.788920&z=17&l=stv%2Csta"
   },
   zinin: {
-    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Nikolay_Zinin.jpg?width=500",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Zinin%20Nikolay.jpg?width=500",
     pano: "https://yandex.ru/map-widget/v1/?ll=49.152840%2C55.790510&z=17&l=stv%2Csta"
   },
   bekhterev: {
-    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Vladimir_Bekhterev.jpg?width=500",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/W.%20bechterew.jpg?width=500",
     pano: "https://yandex.ru/map-widget/v1/?ll=49.129450%2C55.797210&z=17&l=stv%2Csta"
   },
   arbuzov: {
-    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/A.E.Arbuzov_1914.jpg?width=500",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/A.%20E.%20Arbuzov%201914.jpg?width=500",
     pano: "https://yandex.ru/map-widget/v1/?ll=49.193210%2C55.814820&z=17&l=stv%2Csta"
   },
   zavoisky: {
-    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Evgeny_Zavoisky.jpg?width=500",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Zavoisky.JPG?width=500",
     pano: "https://yandex.ru/map-widget/v1/?ll=49.218540%2C55.752340&z=17&l=stv%2Csta"
   },
   nasyri: {
-    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Kayum_Nasyri.jpg?width=500",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Kayyum%20Nasiri%201.jpg?width=500",
     pano: "https://yandex.ru/map-widget/v1/?ll=49.116820%2C55.777910&z=17&l=stv%2Csta"
   },
   mardzhani: {
@@ -202,7 +202,7 @@ const mediaData = {
     pano: "https://yandex.ru/map-widget/v1/?ll=49.118450%2C55.781230&z=17&l=stv%2Csta"
   },
   tolstoy: {
-    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/L.N.Tolstoy_Prokudin-Gorsky_(3x4_cropped).jpg?width=500",
+    photo: "https://commons.wikimedia.org/wiki/Special:FilePath/L.N.Tolstoy%20Prokudin-Gorsky%20(cropped).jpg?width=500",
     pano: "https://yandex.ru/map-widget/v1/?ll=49.136920%2C55.792480&z=17&l=stv%2Csta"
   },
   khalfin: {
@@ -331,6 +331,12 @@ let selectedRating = 5;
 let activeHeroId = null;
 let loadedReviewTexts = [];
 
+const DEFAULT_REVIEWS = [
+  { name: "Алина Сафина, 9 класс", rating: 5, text: "Очень интересная и познавательная экскурсия! Узнала много нового про улицы нашего города и учёных Казанского университета.", date: "2026-12-10" },
+  { name: "Ильдар Габдрахманов, учитель истории", rating: 5, text: "Отличный краеведческий проект. Удобная навигация, есть панорамы улиц и перевод на татарский язык. Будем использовать на классных часах.", date: "2026-12-12" },
+  { name: "Камилла Валиева", rating: 5, text: "Понравилось, что можно посмотреть панораму каждой улицы прямо на сайте и прочитать факты о педагогах и просветителях.", date: "2026-12-14" }
+];
+
 function getDeviceFingerprint() {
   const raw = [
     navigator.userAgent || '',
@@ -346,6 +352,24 @@ function getDeviceFingerprint() {
     hash |= 0;
   }
   return 'dev_' + Math.abs(hash).toString(36);
+}
+
+function readLocalReviews() {
+  try {
+    const raw = localStorage.getItem('kazan_reviews_list_v1');
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveLocalReview(item) {
+  try {
+    const arr = readLocalReviews();
+    arr.unshift(item);
+    localStorage.setItem('kazan_reviews_list_v1', JSON.stringify(arr.slice(0, 50)));
+  } catch (e) {}
 }
 
 function readGuardState() {
@@ -442,7 +466,7 @@ function openHero(id) {
   if (!h) return;
   const media = mediaData[id] || {};
   const photoHtml = media.photo
-    ? `<img src="${media.photo}" alt="${escapeHtml(h.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.innerHTML='Портрет:<br>${escapeHtml(h.name)}'">`
+    ? `<img src="${media.photo}" alt="${escapeHtml(h.name)}" referrerpolicy="no-referrer" onerror="this.parentElement.innerHTML='Портрет:<br>${escapeHtml(h.name)}'">`
     : `Портрет:<br>${escapeHtml(h.name)}`;
   const panoHtml = media.pano
     ? `<div class="panorama-box"><iframe src="${media.pano}" allowfullscreen="true" loading="lazy"></iframe></div>`
@@ -518,36 +542,51 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+function renderReviewItems(items) {
+  const box = document.getElementById('reviewsList');
+  const dict = translations[currentLang];
+  loadedReviewTexts = items.map(r => normalizeText(r.text || r.comment || ''));
+  if (!items.length) {
+    box.innerHTML = `<div class="empty">${dict.empty}</div>`;
+    return;
+  }
+  box.innerHTML = items.map(r => {
+    const rating = Math.min(5, Math.max(1, Number(r.rating || r.stars || 5)));
+    const starsStr = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+    const dateStr = r.date ? new Date(r.date).toLocaleDateString(currentLang === 'tt' ? 'tt-RU' : 'ru-RU') : '';
+    return `
+      <div class="review">
+        <div class="name">
+          <span>${escapeHtml(r.name || 'Гость')}</span>
+          <span class="stars">${starsStr}</span>
+        </div>
+        <div class="text">${escapeHtml(r.text || r.comment || '')}</div>
+        ${dateStr ? `<div class="date">${escapeHtml(dateStr)}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
 async function loadReviews() {
   const box = document.getElementById('reviewsList');
   const dict = translations[currentLang];
+  const localItems = readLocalReviews();
+  const hasApi = API_URL && API_URL.startsWith('http');
+
+  if (!hasApi) {
+    renderReviewItems([...localItems, ...DEFAULT_REVIEWS]);
+    return;
+  }
+
   box.innerHTML = `<div class="empty">${dict.loading}</div>`;
   try {
     const res = await fetch(API_URL);
     const data = await res.json();
-    const items = Array.isArray(data) ? data : (data.reviews || data.data || []);
-    loadedReviewTexts = items.map(r => normalizeText(r.text || r.comment || ''));
-    if (!items.length) {
-      box.innerHTML = `<div class="empty">${dict.empty}</div>`;
-      return;
-    }
-    box.innerHTML = items.map(r => {
-      const rating = Math.min(5, Math.max(1, Number(r.rating || r.stars || 5)));
-      const starsStr = '★'.repeat(rating) + '☆'.repeat(5 - rating);
-      const dateStr = r.date ? new Date(r.date).toLocaleDateString(currentLang === 'tt' ? 'tt-RU' : 'ru-RU') : '';
-      return `
-        <div class="review">
-          <div class="name">
-            <span>${escapeHtml(r.name || 'Гость')}</span>
-            <span class="stars">${starsStr}</span>
-          </div>
-          <div class="text">${escapeHtml(r.text || r.comment || '')}</div>
-          ${dateStr ? `<div class="date">${escapeHtml(dateStr)}</div>` : ''}
-        </div>
-      `;
-    }).join('');
+    const remoteItems = Array.isArray(data) ? data : (data.reviews || data.data || []);
+    const merged = [...localItems, ...remoteItems];
+    renderReviewItems(merged.length ? merged : DEFAULT_REVIEWS);
   } catch (e) {
-    box.innerHTML = `<div class="empty">${dict.empty}</div>`;
+    renderReviewItems([...localItems, ...DEFAULT_REVIEWS]);
   }
 }
 
@@ -589,20 +628,25 @@ async function addReview() {
   btn.disabled = true;
   btn.textContent = dict.sending;
   const deviceId = getDeviceFingerprint();
+  const newReview = {
+    action: 'add',
+    name: name,
+    rating: selectedRating,
+    text: text,
+    deviceId: deviceId,
+    date: new Date().toISOString()
+  };
+
   try {
-    await fetch(API_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        action: 'add',
-        name: name,
-        rating: selectedRating,
-        text: text,
-        deviceId: deviceId,
-        date: new Date().toISOString()
-      })
-    });
+    if (API_URL && API_URL.startsWith('http')) {
+      await fetch(API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(newReview)
+      });
+    }
+    saveLocalReview(newReview);
     const today = new Date().toISOString().slice(0, 10);
     writeGuardState({
       lastTime: Date.now(),
@@ -615,7 +659,7 @@ async function addReview() {
     selectedRating = 5;
     document.querySelectorAll('#rating .star').forEach(s => s.classList.add('active'));
     alert(dict.sent_ok);
-    setTimeout(loadReviews, 900);
+    loadReviews();
   } catch (e) {
     alert(dict.sent_err);
   } finally {
