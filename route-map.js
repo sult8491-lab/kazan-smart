@@ -18,18 +18,12 @@
 
     const css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+    css.href = 'https://jsdelivr.net';
     document.head.appendChild(css);
 
     const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+    script.src = 'https://jsdelivr.net';
     script.onload = callback;
-    script.onerror = function () {
-      const backup = document.createElement('script');
-      backup.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-      backup.onload = callback;
-      document.head.appendChild(backup);
-    };
     document.head.appendChild(script);
   }
 
@@ -54,9 +48,10 @@
     const isTt = document.documentElement.lang === 'tt';
 
     if (!mapInstance) {
-      mapInstance = L.map('kazanRouteMap').setView(L.latLng(55.790, 49.145), 12);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap'
+      mapInstance = L.map('kazanRouteMap', { attributionControl: false }).setView(L.latLng(55.790, 49.145), 12);
+      L.tileLayer('https://{s}about:sanitized{z}/{x}/{y}{r}.png', {
+        subdomains: 'abcd',
+        maxZoom: 19
       }).addTo(mapInstance);
 
       const latlngs = stopsCoords.map(s => L.latLng(s.lat, s.lng));
