@@ -145,9 +145,11 @@
   </section>
 </div>
 <footer><div class="container" data-i18n="footer">© 2026 Виртуальная экскурсия «Учёные и учителя Казани» · Гимназия №102</div></footer>
+
 <script>
 const API_URL='https://script.google.com/macros/s/AKfycbw7KtJpc5u6WPtXU58puEiv-YFb6n-dz3NkRXtNX7fDLnxBiBJUECINQIRtE_TPdptBWQ/exec';
-  const heroes=[
+
+const heroes=[
 {id:"lobachevsky",title:"Улица Лобачевского",name:"Николай Иванович Лобачевский",years:"1792–1856",meta:"Центр · сквер Лобачевского и КФУ",desc:"Создатель неевклидовой геометрии и легендарный ректор Казанского университета.",guide:"🎙 «Начнём маршрут с улицы Лобачевского. Именно здесь, в центре Казани, находится университет, которому он посвятил жизнь»."},
 {id:"butlerov",title:"Улица Бутлерова",name:"Александр Михайлович Бутлеров",years:"1828–1886",meta:"Район медицинских корпусов КГМУ",desc:"Великий русский химик, основоположник теории органической химии.",guide:"🎙 «Бутлеров создал теорию химического строения, которая объяснила строение органических веществ»."},
 {id:"zinin",title:"Улица Зинина",name:"Николай Николаевич Зинин",years:"1812–1880",meta:"Между ул. Ершова и ул. Вишневского",desc:"Впервые получил синтетический анилин — это дало старт мировой промышленности лекарств и красителей.",guide:"🎙 «Реакция Зинина открыла путь к синтетическим красителям и лекарствам»."},
@@ -160,6 +162,7 @@ const API_URL='https://script.google.com/macros/s/AKfycbw7KtJpc5u6WPtXU58puEiv-Y
 {id:"khalfin",title:"Улица Ибрагима Хальфина",name:"Ибрагим Хальфин",years:"1778–1829",meta:"Кировский район",desc:"Первый татарский учёный, преподававший в Казанском университете, автор первой татарской азбуки.",guide:"🎙 «Хальфин — первый татарский преподаватель Казанского университета»."},
 {id:"ilminsky",title:"Улица Ильминского",name:"Николай Иванович Ильминский",years:"1822–1891",meta:"Кировский район",desc:"Педагог и востоковед, основатель Казанской учительской семинарии.",guide:"🎙 «Ильминский основал Казанскую учительскую семинарию, готовившую учителей для школ»."}
 ];
+
 const heroesTt=[
 {id:"lobachevsky",title:"Лобачевский урамы",name:"Николай Иванович Лобачевский",years:"1792–1856",meta:"Үзәк · Лобачевский скверы һәм КФУ",desc:"Неевклид геометриясен төзүче һәм Казан университетының легендар ректоры.",guide:"🎙 «Маршрутны Лобачевский урамыннан башлыйбыз. Нәкъ биредә, Казан үзәгендә, ул гомерен багышлаган университет урнашкан»."},
 {id:"butlerov",title:"Бутлеров урамы",name:"Александр Михайлович Бутлеров",years:"1828–1886",meta:"КГМУ медицина корпуслары районы",desc:"Бөек рус химигы, органик химия теориясенә нигез салучы.",guide:"🎙 «Бутлеров химик төзелеш теориясен төзегән, ул органик матдәләр төзелешен аңлаткан»."},
@@ -173,27 +176,29 @@ const heroesTt=[
 {id:"khalfin",title:"Ибраһим Хәлфин урамы",name:"Ибраһим Хәлфин",years:"1778–1829",meta:"Киров районы",desc:"Казан университетында укыткан беренче татар галиме, беренче татар әлифбасы авторы.",guide:"🎙 «Хәлфин — Казан университетының беренче татар укытучысы»."},
 {id:"ilminsky",title:"Ильминский урамы",name:"Николай Иванович Ильминский",years:"1822–1891",meta:"Киров районы",desc:"Педагог һәм шәркыятьче, Казан укытучылар семинариясенә нигез салучы.",guide:"🎙 «Ильминский Казан укытучылар семинариясенә нигез салган, ул мәктәпләр өчен укытучылар әзерләгән»."}
 ];
+
 let currentLang='ru';
 function getHeroes(){return currentLang==='tt'?heroesTt:heroes}
 function renderRoute(){
-const list=document.getElementById('routeList');
-const data=getHeroes();
-list.innerHTML=data.map((h,i)=>`<li class="stop"><div class="stop-number">${i+1}</div><a class="stop-link" onclick="openHero('${h.id}')"><div class="stop-title">${h.title}</div><div class="stop-meta">📍 ${h.meta}</div><div class="stop-text">${h.desc}</div></a></li>`).join('');
+  const list=document.getElementById('routeList');
+  const data=getHeroes();
+  list.innerHTML=data.map((h,i)=>`<li class="stop"><div class="stop-number">${i+1}</div><a class="stop-link" onclick="openHero('${h.id}')"><div class="stop-title">${h.title}</div><div class="stop-meta">📍 ${h.meta}</div><div class="stop-text">${h.desc}</div></a></li>`).join('');
 }
 function openHero(id){
-const data=getHeroes();
-const h=data.find(x=>x.id===id);
-if(!h)return;
-document.getElementById('heroContent').innerHTML=`<div class="hero-card"><div class="portrait">${currentLang==='tt'?'Портрет':'Портрет'}<br>${h.name.split(' ')[0]}</div><div><h3>${h.name}</h3><div class="meta">📅 ${h.years} · 📍 ${h.title}</div><div class="desc">${h.desc}</div><div class="guide">${h.guide}</div><div class="panorama"><span>🌍</span><div>${currentLang==='tt'?'Панорама: '+h.title+' (монда Яндекс-панорама урнаштырылган)':'Панорама: '+h.title+' (здесь встроена Яндекс-панорама)'}</div></div></div></div>`;
-document.getElementById('route').style.display='none';
-document.getElementById('heroView').classList.add('active');
-window.scrollTo({top:document.getElementById('heroes').offsetTop-60,behavior:'smooth'});
+  const data=getHeroes();
+  const h=data.find(x=>x.id===id);
+  if(!h)return;
+  document.getElementById('heroContent').innerHTML=`<div class="hero-card"><div class="portrait">Портрет<br>${h.name.split(' ')[0]}</div><div><h3>${h.name}</h3><div class="meta">📅 ${h.years} · 📍 ${h.title}</div><div class="desc">${h.desc}</div><div class="guide">${h.guide}</div><div class="panorama"><span>🌍</span><div>${currentLang==='tt'?'Панорама: '+h.title+' (монда Яндекс-панорама урнаштырылган)':'Панорама: '+h.title+' (здесь встроена Яндекс-панорама)'}</div></div></div></div>`;
+  document.getElementById('route').style.display='none';
+  document.getElementById('heroView').classList.add('active');
+  window.scrollTo({top:document.getElementById('heroes').offsetTop-60,behavior:'smooth'});
 }
 function backToRoute(){
-document.getElementById('heroView').classList.remove('active');
-document.getElementById('route').style.display='block';
-window.scrollTo({top:document.getElementById('route').offsetTop-60,behavior:'smooth'});
+  document.getElementById('heroView').classList.remove('active');
+  document.getElementById('route').style.display='block';
+  window.scrollTo({top:document.getElementById('route').offsetTop-60,behavior:'smooth'});
 }
+
 const translations={
-ru:{badge:"Заочная виртуальная экскурсия",title:"Улицы Казани, названные в честь великих педагогов, просветителей и учёных",subtitle:"Нажмите на улицу в маршруте — откроется карточка героя. Кнопка «Назад к маршруту» вернёт список.",authors:"Авторы: Файзрахманов Султан, Ткаченко Иван · Гимназия №102 им. М.С. Устиновой · Казань, 2026",nav_intro:"О проекте",nav_route:"Маршрут",nav_portfolio:"Портфель",nav_reviews:"Отзывы",intro_title:"📌 О проекте",intro_text:"Виртуальная заочная экскурсия по улицам Казани, названным в честь 11 выдающихся педагогов, просветителей и учёных. Сайт адаптирован для компьютеров и смартфонов.",goal_label:"Цель:",goal_text:"познакомиться с жизнью, педагогической деятельностью и научным наследием выдающихся наставников Казани, а также изучить историю улиц, названных в их честь.",route_title:"🧭 Маршрут экскурсии (11 остановок)",btn_back:"← Назад к маршруту",portfolio_title:"🎒 Портфель экскурсовода",pf1:"Портреты 11 героев экскурсии",pf2:"Интерактивные панорамы улиц Казани (Яндекс Карты)",pf3:"Скриншот главной страницы и меню навигации",pf4:"Презентация и мультимедийные материалы",reviews_title:"💬 Отзывы о сайте",btn_review:"Оставить отзыв",form_title:"Добавить отзыв",ph_name:"Ваше имя",ph_text:"Напишите отзыв...",btn_send:"Отправить",footer:"© 2026 Виртуальная экскурсия «Учёные и учителя Казани» · Гимназия №102",noReviews:"Пока нет отзывов. Будьте первым!",delete:"Удалить",confirmDelete:"Удалить отзыв?",alertEmpty:"Напишите текст отзыва.",anonymous:"Аноним",deletePrompt:"Введите пароль администратора для удаления:",wrongPassword:"Неверный пароль!"},
-tt:{badge:"Читтән торып виртуаль экскурсия",title:"Казанның бөек педагоглары, мәгърифәтчеләре һәм галимнәре исемен йөртүче урамнары",subtitle:"Маршруттагы урамга басыгыз — герой карточкасы ачыла. «Маршрутка кире» төймәсе исемлекне кире кайтара.",authors:"Авторлар: Фәйзрахманов Султан, Ткаченко Иван · М.С. Устинова исемендәге 102 нче гимназия · Казан, 2026",nav_intro:"Проект турында",nav_route:"Маршрут",nav_portfolio:"Портфель",nav_reviews:"Фикерләр",intro_title:"📌 Проект турында",intro_text:"Казанның 11 күренекле педагогы, мәгърифәтчесе һәм галиме исемен йөртүче урамнар буйлап виртуаль экскурсия. Сайт компьютер һәм смартфоннар өчен җайлаштырылган.",goal_label:"Максат:",goal_text:"Казанның күрен
+ru:{badge:"Заочная виртуальная экскурсия",title:"Улицы Казани, названные в честь великих педагогов, просветителей и учёных",subtitle:"Нажмите на улицу в маршруте — откроется карточка героя. Кнопка «Назад к маршруту» вернёт список.",authors:"Авторы: Файзрахманов Султан, Ткаченко Иван · Гимназия №102 им. М.С. Устиновой · Казань, 2026",nav_intro:"О проекте",nav_route:"Маршрут",nav_portfolio:"Портфель",nav_reviews:"Отзывы",intro_title:"📌 О проекте",intro_text:"Виртуальная заочная экскурсия по улицам Казани, названным в честь 11 выдающихся педагогов, просветителей и учёных. Сайт адаптирован для компьютеров и смартфонов.",goal_label:"Цель:",goal_text:"познакомиться с жизнью, педагогической деятельностью и научным наследием выдающихся наставников Казани, а также изучить историю улиц, названных в их честь.",route_title:"🧭 Маршрут экскурсии (11 остановок)",btn_back:"← Назад к маршруту",portfolio_title:"🎒 Портфель экскурсовода",pf1:"Портреты 11 героев экскурсии",pf2:"Интерактивные панорамы улиц Казани (Яндекс Карты)",pf3:"Скриншот главной страницы и меню навигации",pf4:"Презентация и мультимедийные материалы",reviews_title:"💬 Отзывы о сайте",btn_review:"Оставить отзыв",form_title:"Добавить отзыв",ph_name:"Ваше имя",ph_text:"Напишите отзыв...",btn_send:"Отправить",footer:"© 2026 Виртуальная экскурсия «Учёные и учителя Казани» · Гимназия №102",noReviews:"Пока нет отзывов. Будьте первым!",alertEmpty:"Напишите текст отзыва.",anonymous:"Аноним",deletePrompt:"Введите пароль администратора для удаления:",wrongPassword:"Неверный пароль!"},
+tt:{badge:"Читтән торып виртуаль экскурсия",title:"Казанның бөек педагоглары, мәгърифәтчеләре һәм галимнәре исемен йөртүче урамнары",subtitle:"Маршруттагы урамга басыгыз — герой карточкасы ачыла. «Маршрутка кире» төймәсе исемлекне кире кайтара.",authors:"Авторлар: Фәйзрахманов Султан, Ткаченко Иван · М.С. Устинова исемендәге 102 нче гимназия · Казан, 2026",nav_intro:"Проект турында",nav_route:"Маршрут",nav_portfolio:"Портфель",nav_reviews:"Фикерләр",intro_title:"📌 Проект турында",intro_text:"Казанның 11 күренекле педагогы, мәгърифәтчесе һәм галиме исемен йөртүче урамнар буйлап виртуаль экскурсия. Сайт компьютер һәм смартфоннар өчен җайлаштырылган.",goal_label:"Максат:",goal_text:"Казанның күренекле остазларының тормышы, педагогик эшчәнлеге һәм фәнни мирасы белән танышу, шулай ук алар исемен йөртүче урамнар тарихын өйрәнү.",route_title:"🧭 Экскурсия маршруты (11 тукталыш)",btn_back:"← Маршрутка кире",portfolio_title:"🎒 Экскурсовод портфеле",pf1:"Экскурсиянең 11 героеның портретлары",pf2:"Казан урамнарының интерактив панорамалары (Яндекс Карт)",pf3:"Төп бит һәм навигация менюы скриншоты",pf4:"Презентация һәм мультимедиа материаллары",reviews_title:"💬 Сайт турында фикерләр",btn_review:"Фикер калдыру",form_title:"Фикер өстәү",ph_name:"Исемегез",ph_text:"Фикерегезне языгыз...",btn_send:"Җибәрү",footer:"© 2026 «Казан галимнәре һәм укытучылары» виртуаль экскурсиясе · 102 нче гимназия",noReviews:"Әлегә фикерләр юк
