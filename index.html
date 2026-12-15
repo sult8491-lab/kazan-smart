@@ -76,9 +76,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--green)}
 footer{background:var(--green-dark);color:#d6e8de;padding:22px 0;text-align:center;font-size:13px;margin-top:18px;border-top:4px solid var(--gold)}
 @media(max-width:720px){.intro-grid{grid-template-columns:1fr}.hero-card{grid-template-columns:1fr}.hero-card .portrait-box{max-width:180px;margin:0 auto}.panorama-box{height:250px}}
 </style>
-</head>
-<body>
-
+</head><body>
 <header>
   <div class="container">
     <div class="badge" data-i18n="badge">Заочная виртуальная экскурсия</div>
@@ -166,8 +164,7 @@ footer{background:var(--green-dark);color:#d6e8de;padding:22px 0;text-align:cent
   <div class="container" data-i18n="footer">© 2026 Виртуальная экскурсия «Учёные и учителя Казани» · Гимназия №102</div>
 </footer>
 
-<script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbw7KtJpc5u6WPtXU58puEiv-YFb6n-dz3NkRXtNX7fDLnxBiBJUECINQIRtE_TPdptBWQ/exec';
+<script>const API_URL = 'https://script.google.com/macros/s/AKfycbw7KtJpc5u6WPtXU58puEiv-YFb6n-dz3NkRXtNX7fDLnxBiBJUECINQIRtE_TPdptBWQ/exec';
 const ONE_PER_DAY_KEY = 'lastReviewDate';
 
 const mediaData = {
@@ -204,4 +201,41 @@ photo: "https://sites.google.com/sitesv-images-rt/APXyLQdsVC9NPG_P-OQg--yvNh0sDO
 pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.121255%2C55.775252&mode=poi&panorama%5Bdirection%5D=82.058067%2C7.670022&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.118179%2C55.780374&panorama%5Bspan%5D=120.096961%2C60.000000&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D171743559095&source=constructorLink&tab=gallery&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=20"
 },
 tolstoy: {
-photo: "https://sites.google.com/sitesv-images-rt/APXyLQcY1MQ7dCi631Q2UTbQAZX1Ev8oovLp07KstSlLhgF3kBXrrytBbK90oB0kfrHEAjwhN8sckV49EGd9TG
+photo: "https://sites.google.com/sitesv-images-rt/APXyLQcY1MQ7dCi631Q2UTbQAZX1Ev8oovLp07KstSlLhgF3kBXrrytBbK90oB0kfrHEAjwhN8sckV49EGd9TGsfTQZPz0PDVoHOEPCHcSfzTRlUQjE_HAGXZQiKVE1Gyjmz1XYJb6DY0KsIqiUTKjlCmeirNuqVa5q5ALAP-GaVGC_LNdO4tc07TwhmMIZkSYqYbDlXIh6UqFxgCLbyGh_eyDQjLXPZFisU29j5qk-oe6Q=w1280",
+pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.139466%2C55.795310&mode=search&oid=56863471002&ol=biz&panorama%5Bdirection%5D=0.036977%2C-3.984495&panorama%5Bfull%5D=true&panorama%5Bid%5D=1366869490_672783128_23_1657513851&panorama%5Bpoint%5D=49.139354%2C55.795490&panorama%5Bspan%5D=120.096961%2C60.000000&source=constructorLink&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=19"
+},
+khalfin: {
+photo: "https://sites.google.com/sitesv-images-rt/APXyLQdjdHR7djV4GHPAonk3H4pETjwqFpyPfSNyZTp6LEMZxcJV6Oxnbcd0JgMz7zI_yj-PHxhMuVP0mEBdxRl-dxrWDr2vIEsXsY2QUIh5p7AR1TFL3AUjV365PNH-Nf9HR80iEJEaFDAiYeWhhEKy8WRboZBHE3bpMXi3ReGIMmiDSEiFTPNoXYtcjx60NfrRpFLRf7N0CF2sAwQK1bYm5oIWj6eSc4qvN2qhZXwU=w1280",
+pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.114343%2C55.797141&mode=whatshere&panorama%5Bdirection%5D=193.358722%2C16.489706&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.114255%2C55.797229&panorama%5Bspan%5D=120.096961%2C60.000000&tab=panorama&whatshere%5Bpoint%5D=49.114148%2C55.797048&whatshere%5Bzoom%5D=17&z=19.31"
+},
+ilminsky: {
+photo: "https://sites.google.com/sitesv-images-rt/APXyLQeNXE6qHeSI_jSaLavdHr8fgdqAVbSoAMd3PTM5-qeOigRIguWeMHx1Ut5Rem2JJjgBQC7Q8byoMbxDQTfMjfOhF2h9nGnlxDkhn7Nhpslns-MxBjZfvprMZX5uXEfHPtzVVC9NnvUBdrPPF5cl4UdWAgBr4Uusdv_ysIjYGTEWvT4LvgncytRElZIGavyT3hihGnhyoe3-2CJude2fvTDLSEXxzLvrBvblOn-cZuo=w1280",
+pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.157929%2C55.791873&panorama%5Bdirection%5D=185.621083%2C13.828260&panorama%5Bfull%5D=true&panorama%5Bid%5D=1366978558_672818123_23_1658148419&panorama%5Bpoint%5D=49.157638%2C55.792185&panorama%5Bspan%5D=120.096961%2C60.000000&source=constructorLink&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=19"
+}
+};
+
+const heroes = [
+{id:"lobachevsky",title:"Улица Лобачевского",name:"Николай Иванович Лобачевский",years:"1792–1856",meta:"Центр · сквер Лобачевского и КФУ",desc:"Создатель неевклидовой геометрии и легендарный ректор Казанского университета.",guide:"🎙 «Начнём маршрут с улицы Лобачевского. Именно здесь, в центре Казани, находится университет, которому он посвятил жизнь»."},
+{id:"butlerov",title:"Улица Бутлерова",name:"Александр Михайлович Бутлеров",years:"1828–1886",meta:"Район медицинских корпусов КГМУ",desc:"Великий русский химик, основоположник теории органической химии.",guide:"🎙 «Бутлеров создал теорию химического строения, которая объяснила строение органических веществ»."},
+{id:"zinin",title:"Улица Зинина",name:"Николай Николаевич Зинин",years:"1812–1880",meta:"Между ул. Ершова и ул. Вишневского",desc:"Впервые получил синтетический анилин — это дало старт мировой промышленности лекарств и красителей.",guide:"🎙 «Реакция Зинина открыла путь к синтетическим красителям и лекарствам»."},
+{id:"bekhterev",title:"Улица Бехтерева",name:"Владимир Михайлович Бехтерев",years:"1857–1927",meta:"Исторический центр",desc:"Выдающийся врач и учёный, открыл в Казани первую лабораторию по изучению мозга человека.",guide:"🎙 «Бехтерев изучал мозг и психику, его лаборатория в Казани была первой в России»."},
+{id:"arbuzov",title:"Улица Академика Арбузова",name:"Александр Ерминингельдович Арбузов",years:"1877–1968",meta:"Советский район",desc:"Основатель химии фосфорорганических соединений, хранитель казанской химической школы.",guide:"🎙 «Арбузов развил казанскую химическую школу, его именем названа улица в Советском районе»."},
+{id:"zavoisky",title:"Улица Академика Завойского",name:"Евгений Константинович Завойский",years:"1907–1976",meta:"Приволжский район",desc:"Сделал открытие, ставшее основой современного МРТ.",guide:"🎙 «Завойский открыл электронный парамагнитный резонанс — основу МРТ»."},
+{id:"nasyri",title:"Улица Каюма Насыри",name:"Каюм Насыри",years:"1825–1902",meta:"Старо-Татарская слобода · музей Каюма Насыри",desc:"Татарский учёный-энциклопедист, просветитель, автор первых учебников на родном языке.",guide:"🎙 «Каюм Насыри — просветитель, который создал первые татарские учебники»."},
+{id:"mardzhani",title:"Улица Шигабутдина Марджани",name:"Шигабутдин Марджани",years:"1818–1889",meta:"Набережная озера Нижний Кабан",desc:"Татарский историк, философ и реформатор образования.",guide:"🎙 «Марджани — историк и философ, его труды по истории татарского народа известны далеко за пределами Казани»."},
+{id:"tolstoy",title:"Улица Толстого",name:"Лев Николаевич Толстой",years:"1828–1910",meta:"Центр · сквер им. Л. Н. Толстого",desc:"Учился в Казанском университете, основал школу для крестьянских детей, написал «Азбуку».",guide:"🎙 «Толстой учился в Казани, но главное — он создал школу для крестьянских детей и написал «Азбуку»»."},
+{id:"khalfin",title:"Первая Казанская гимназия (памяти Ибрагима Хальфина)",name:"Ибрагим Хальфин",years:"1778–1829",meta:"Центр · ул. Карла Маркса, 10",desc:"Первый татарский учёный, преподававший в Казанском университете и Первой гимназии, автор первой татарской азбуки.",guide:"🎙 «Хальфин — первый татарский преподаватель Казанского университета и Первой Казанской гимназии»."},
+{id:"ilminsky",title:"Памятное место Николая Ильминского",name:"Николай Иванович Ильминский",years:"1822–1891",meta:"Вахитовский район · Арское поле / ул. Ершова",desc:"Педагог и востоковед, основатель Казанской учительской семинарии.",guide:"🎙 «Ильминский основал Казанскую учительскую семинарию, готовившую учителей для школ»."}
+];
+
+const heroesTt = [
+{id:"lobachevsky",title:"Лобачевский урамы",name:"Николай Иванович Лобачевский",years:"1792–1856",meta:"Үзәк · Лобачевский скверы һәм КФУ",desc:"Неевклид геометриясен төзүче һәм Казан университетының легендар ректоры.",guide:"🎙 «Маршрутны Лобачевский урамыннан башлыйбыз. Нәкъ биредә, Казан үзәгендә, ул гомерен багышлаган университет урнашкан»."},
+{id:"butlerov",title:"Бутлеров урамы",name:"Александр Михайлович Бутлеров",years:"1828–1886",meta:"КГМУ медицина корпуслары районы",desc:"Бөек рус химигы, органик химия теориясенә нигез салучы.",guide:"🎙 «Бутлеров химик төзелеш теориясен төзегән, ул органик матдәләр төзелешен аңлаткан»."},
+{id:"zinin",title:"Зинин урамы",name:"Николай Николаевич Зинин",years:"1812–1880",meta:"Ершов һәм Вишневский урамнары арасында",desc:"Беренче тапкыр синтетик анилин алган — бу дарулар һәм буяулар сәнәгатенә башлангыч биргән.",guide:"🎙 «Зинин реакциясе синтетик буяулар һәм дарулар юлын ачты»."},
+{id:"bekhterev",title:"Бехтерев урамы",name:"Владимир Михайлович Бехтерев",years:"1857–1927",meta:"Тарихи үзәк",desc:"Күренекле табиб һәм галим, Казанда кеше миен өйрәнүче беренче лаборатория ачкан.",guide:"🎙 «Бехтерев ми һәм психиканы өйрәнгән, аның Казандагы лабораториясе Россиядә беренче булган»."},
+{id:"arbuzov",title:"Академик Арбузов урамы",name:"Александр Ерминингельдович Арбузов",years:"1877–1968",meta:"Совет районы",desc:"Фосфорорганик кушылмалар химиясенә нигез салучы, Казан химия мәктәбен саклаучы.",guide:"🎙 «Арбузов Казан химия мәктәбен үстергән, аның исеме Совет районындагы урамга бирелгән»."},
+{id:"zavoisky",title:"Академик Завойский урамы",name:"Евгений Константинович Завойский",years:"1907–1976",meta:"Идел буе районы",desc:"Хәзерге МРТ аппаратына нигез салган ачыш ясаган.",guide:"🎙 «Завойский электрон парамагнит резонансын ачкан — ул МРТ нигезе»."},
+{id:"nasyri",title:"Каюм Насыри урамы",name:"Каюм Насыри",years:"1825–1902",meta:"Иске Татар бистәсе · Каюм Насыри музее",desc:"Татар галиме-энциклопедист, мәгърифәтче, туган телдә беренче дәреслекләр авторы.",guide:"🎙 «Каюм Насыри — беренче татар дәреслекләрен төзегән мәгърифәтче»."},
+{id:"mardzhani",title:"Шиһабетдин Мәрҗани урамы",name:"Шиһабетдин Мәрҗани",years:"1818–1889",meta:"Түбән Кабан күле яр буе",desc:"Татар тарихчысы, фәлсәфәче һәм мәгариф реформаторы.",guide:"🎙 «Мәрҗани — тарихчы һәм фәлсәфәче, аның хезмәтләре Казаннан еракта да билгеле»."},
+{id:"tolstoy",title:"Толстой урамы",name:"Лев Николаевич Толстой",years:"1828–1910",meta:"Үзәк · Л. Н. Толстой скверы",desc:"Казан университетында укыган, крестьян балалары өчен мәктәп ачкан, «Әлифба» язган.",guide:"🎙 «Толстой Казанда укыган, иң мөһиме — ул крестьян балалары өчен мәктәп ачкан һәм «Әлифба» язган»."},
+{id:"khalfin",title:"Беренче Казан гимназиясе (Ибраһим Хәлфин истәлеге)",name:"Ибраһим Хәлфин",years:"1778–1829",meta:"Үзәк · Карл Маркс урамы, 10",desc:"Казан университетында һәм Беренче гимназиядә укыткан беренче татар галиме, беренче татар әлифбасы авторы.",guide:"🎙 «Хәлфин — Казан университетының һәм Беренче
