@@ -152,12 +152,11 @@ footer{background:var(--green-dark);color:#d6e8de;padding:22px 0;text-align:cent
         <span class="star active" data-value="5">★</span>
       </div>
       <textarea id="text" rows="3" maxlength="600" placeholder="Напишите отзыв..." data-i18n-placeholder="ph_text"></textarea>
-      <!-- Honeypot-поле против ботов -->
       <div class="hp-field">
         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" placeholder="Оставьте пустым">
       </div>
       <button class="btn" id="sendBtn" onclick="addReview()" data-i18n="btn_send">Отправить</button>
-      <div class="spam-note" data-i18n="spam_note">Отзывы проверяются на спам: без ссылок, не чаще 1 раза в 30 секунд.</div>
+      <div class="spam-note" id="spamNote" data-i18n="spam_note">Отзывы проверяются на спам: без ссылок, не более 1 отзыва в день с устройства.</div>
     </div>
   </section>
 </div>
@@ -168,6 +167,7 @@ footer{background:var(--green-dark);color:#d6e8de;padding:22px 0;text-align:cent
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbw7KtJpc5u6WPtXU58puEiv-YFb6n-dz3NkRXtNX7fDLnxBiBJUECINQIRtE_TPdptBWQ/exec';
+const ONE_PER_DAY_KEY = 'lastReviewDate';
 
 const mediaData = {
   lobachevsky: {
@@ -192,4 +192,12 @@ const mediaData = {
   },
   zavoisky: {
     photo: "https://sites.google.com/sitesv-images-rt/APXyLQfLm7W6438uKalJqtgR2RXv4QuBNyCxcdYxFcLYmZWiTPbAtCuQkrs1wO_4q4nx1eSkpuxKyG91KsJRcX3IJ3DeEOpvypkMCmbArRib-CgM2h7JEIBBRW7GDmshwXESUAKDI-U5rIRUhlcyuPmlU90UoxwVsWYD0M0Ht_N2uS24_2bUbfQZQXHP9BFoT09jPfThwqzUF3Z_MRy8o3by1gSYvXJngnAQyZsl2QFcrm4=w1280",
-    pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.240954%2C55.758084&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCggyMzk5MTUyNhKMAdCg0L7RgdGB0LjRjywg0KDQtdGB0L_Rg9Cx0LvQuNC60LAg0KLQsNGC0LDRgNGB0YLQsNC9ICjQotCw0YLQsNGA0YHRgtCw0L0pLCDQmtCw0LfQsNC90YwsINGD0LvQuNGG0LAg0JDQutCw0LTQtdC80LjQutCwINCX0LDQstC
+    pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.240954%2C55.758084&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCggyMzk5MTUyNhKMAdCg0L7RgdGB0LjRjywg0KDQtdGB0L_Rg9Cx0LvQuNC60LAg0KLQsNGC0LDRgNGB0YLQsNC9ICjQotCw0YLQsNGA0YHRgtCw0L0pLCDQmtCw0LfQsNC90YwsINGD0LvQuNGG0LAg0JDQutCw0LTQtdC80LjQutCwINCX0LDQstC-0LnRgdC60L7Qs9C-IgoNwO9EQhU6CF9C&panorama%5Bdirection%5D=52.235457%2C0.000000&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.231457%2C55.757800&panorama%5Bspan%5D=101.079272%2C60.000000&source=constructorLink&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=17.77"
+  },
+  nasyri: {
+    photo: "https://sites.google.com/sitesv-images-rt/APXyLQdqMIZ5HJkJ4ZurYY99FmQy2l0W39pOHMsVlu0O-lyCgX2UOneO2EXj7HNdmUml2SzoQTDUuxJjMXdc3w8VBWWruzeNLLO6W-Wet61YBsqYkoghAgIVt0Q65K68qXXRAXCHwFV2t7IWT-czw4GBpGPAzvSEdv92qBi7z8X4en3NyL0vU34xrdgquvn9lT8AAoSC4TrTFjpedmZp3u-hJQ53T2NUpv_yBMaZ23D6=w1280",
+    pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.121255%2C55.775252&mode=poi&panorama%5Bdirection%5D=82.058067%2C7.670022&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.118179%2C55.780374&panorama%5Bspan%5D=120.096961%2C60.000000&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D171743559095&source=constructorLink&tab=gallery&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=20"
+  },
+  mardzhani: {
+    photo: "https://sites.google.com/sitesv-images-rt/APXyLQdsVC9NPG_P-OQg--yvNh0sDOKNrPBJNfFaMEIO1fkKK_yIfu-u8nFfGmFyUnH19Vo70BitOkFVf5_2bKu8U2XsJBr_z5Gj2g3pFmwMf_6n6iVeqdA0OOY96K2w2weLk-KAjrIRL6E_kT4koqQhCo_p6CoHZYCNFPu1QXl2nce2hvxQy3WjahM3fZ4D3SA5xpnN-b5Yfo3PT0ftc-wRPKcbvXgk0mTmameCk4wx=w1280",
+    pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.121255%2C55.775252&mode=poi&panorama%5Bdirection%5D=82.058067%2C7.670022&panorama%5Bfull%5D=true&panorama
