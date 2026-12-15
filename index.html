@@ -42,14 +42,15 @@ section{padding:26px 0;scroll-margin-top:70px}
 .stop-text{font-size:14px;color:#374151}
 #heroView{display:none}
 #heroView.active{display:block}
-.hero-card{display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:start;padding:20px;background:#fff;border-radius:var(--radius);box-shadow:0 2px 10px rgba(0,0,0,.08);border-left:6px solid var(--green);border-top:3px solid var(--gold)}
-.hero-card .portrait{width:100%;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(135deg,#e8f5ee,#f5e6c8);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--green-dark);font-size:13px;text-align:center;padding:6px}
+.hero-card{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:start;padding:20px;background:#fff;border-radius:var(--radius);box-shadow:0 2px 10px rgba(0,0,0,.08);border-left:6px solid var(--green);border-top:3px solid var(--gold)}
+.hero-card .portrait-box{width:100%;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(135deg,#e8f5ee,#f5e6c8);border:2px solid var(--gold);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--green-dark);font-size:13px;text-align:center}
+.hero-card .portrait-box img{width:100%;height:100%;object-fit:cover;display:block}
 .hero-card h3{font-size:20px;color:var(--green-dark);margin-bottom:4px}
 .hero-card .meta{font-size:13px;color:var(--muted);margin-bottom:8px}
 .hero-card .desc{font-size:15px;color:#374151}
 .hero-card .guide{margin-top:10px;font-style:italic;color:var(--green-dark);background:#f0f7f3;border-left:3px solid var(--gold);padding:8px 12px;border-radius:8px;font-size:14px}
-.panorama{width:100%;height:200px;border-radius:12px;background:linear-gradient(135deg,#d9e8df,#f0e6c8);border:1px dashed var(--green);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--green-dark);font-size:13px;gap:6px;text-align:center;padding:10px;margin-top:12px}
-.panorama span{font-size:26px}
+.panorama-box{width:100%;height:320px;border-radius:12px;overflow:hidden;border:1px solid #d1d5db;margin-top:14px;background:#eef6f1}
+.panorama-box iframe{width:100%;height:100%;border:0;display:block}
 .btn{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:500;transition:.2s;border:none;cursor:pointer;font-family:inherit}
 .btn:hover{background:var(--green-dark)}
 .btn:disabled{opacity:.6;cursor:not-allowed}
@@ -70,8 +71,10 @@ input:focus,textarea:focus{outline:none;border-color:var(--green)}
 .rating{display:flex;gap:4px;font-size:24px;cursor:pointer;margin-bottom:8px;user-select:none}
 .star{color:#dadce0;transition:color .15s}
 .star.active,.star.hover{color:var(--gold)}
+.hp-field{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.spam-note{font-size:12px;color:var(--muted);margin-top:6px}
 footer{background:var(--green-dark);color:#d6e8de;padding:22px 0;text-align:center;font-size:13px;margin-top:18px;border-top:4px solid var(--gold)}
-@media(max-width:720px){.intro-grid{grid-template-columns:1fr}.hero-card{grid-template-columns:1fr}.hero-card .portrait{max-width:160px;margin:0 auto}}
+@media(max-width:720px){.intro-grid{grid-template-columns:1fr}.hero-card{grid-template-columns:1fr}.hero-card .portrait-box{max-width:180px;margin:0 auto}.panorama-box{height:250px}}
 </style>
 </head>
 <body>
@@ -149,7 +152,12 @@ footer{background:var(--green-dark);color:#d6e8de;padding:22px 0;text-align:cent
         <span class="star active" data-value="5">★</span>
       </div>
       <textarea id="text" rows="3" maxlength="600" placeholder="Напишите отзыв..." data-i18n-placeholder="ph_text"></textarea>
+      <!-- Honeypot-поле против ботов -->
+      <div class="hp-field">
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" placeholder="Оставьте пустым">
+      </div>
       <button class="btn" id="sendBtn" onclick="addReview()" data-i18n="btn_send">Отправить</button>
+      <div class="spam-note" data-i18n="spam_note">Отзывы проверяются на спам: без ссылок, не чаще 1 раза в 30 секунд.</div>
     </div>
   </section>
 </div>
@@ -161,301 +169,27 @@ footer{background:var(--green-dark);color:#d6e8de;padding:22px 0;text-align:cent
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbw7KtJpc5u6WPtXU58puEiv-YFb6n-dz3NkRXtNX7fDLnxBiBJUECINQIRtE_TPdptBWQ/exec';
 
-const heroes = [
-  {id:"lobachevsky",title:"Улица Лобачевского",name:"Николай Иванович Лобачевский",years:"1792–1856",meta:"Центр · сквер Лобачевского и КФУ",desc:"Создатель неевклидовой геометрии и легендарный ректор Казанского университета.",guide:"🎙 «Начнём маршрут с улицы Лобачевского. Именно здесь, в центре Казани, находится университет, которому он посвятил жизнь»."},
-  {id:"butlerov",title:"Улица Бутлерова",name:"Александр Михайлович Бутлеров",years:"1828–1886",meta:"Район медицинских корпусов КГМУ",desc:"Великий русский химик, основоположник теории органической химии.",guide:"🎙 «Бутлеров создал теорию химического строения, которая объяснила строение органических веществ»."},
-  {id:"zinin",title:"Улица Зинина",name:"Николай Николаевич Зинин",years:"1812–1880",meta:"Между ул. Ершова и ул. Вишневского",desc:"Впервые получил синтетический анилин — это дало старт мировой промышленности лекарств и красителей.",guide:"🎙 «Реакция Зинина открыла путь к синтетическим красителям и лекарствам»."},
-  {id:"bekhterev",title:"Улица Бехтерева",name:"Владимир Михайлович Бехтерев",years:"1857–1927",meta:"Исторический центр",desc:"Выдающийся врач и учёный, открыл в Казани первую лабораторию по изучению мозга человека.",guide:"🎙 «Бехтерев изучал мозг и психику, его лаборатория в Казани была первой в России»."},
-  {id:"arbuzov",title:"Улица Академика Арбузова",name:"Александр Ерминингельдович Арбузов",years:"1877–1968",meta:"Советский район",desc:"Основатель химии фосфорорганических соединений, хранитель казанской химической школы.",guide:"🎙 «Арбузов развил казанскую химическую школу, его именем названа улица в Советском районе»."},
-  {id:"zavoisky",title:"Улица Академика Завойского",name:"Евгений Константинович Завойский",years:"1907–1976",meta:"Приволжский район",desc:"Сделал открытие, ставшее основой современного МРТ.",guide:"🎙 «Завойский открыл электронный парамагнитный резонанс — основу МРТ»."},
-  {id:"nasyri",title:"Улица Каюма Насыри",name:"Каюм Насыри",years:"1825–1902",meta:"Старо-Татарская слобода · музей Каюма Насыри",desc:"Татарский учёный-энциклопедист, просветитель, автор первых учебников на родном языке.",guide:"🎙 «Каюм Насыри — просветитель, который создал первые татарские учебники»."},
-  {id:"mardzhani",title:"Улица Шигабутдина Марджани",name:"Шигабутдин Марджани",years:"1818–1889",meta:"Набережная озера Нижний Кабан",desc:"Татарский историк, философ и реформатор образования.",guide:"🎙 «Марджани — историк и философ, его труды по истории татарского народа известны далеко за пределами Казани»."},
-  {id:"tolstoy",title:"Улица Толстого",name:"Лев Николаевич Толстой",years:"1828–1910",meta:"Центр · сквер им. Л. Н. Толстого",desc:"Учился в Казанском университете, основал школу для крестьянских детей, написал «Азбуку».",guide:"🎙 «Толстой учился в Казани, но главное — он создал школу для крестьянских детей и написал «Азбуку»»."},
-  {id:"khalfin",title:"Улица Ибрагима Хальфина",name:"Ибрагим Хальфин",years:"1778–1829",meta:"Кировский район",desc:"Первый татарский учёный, преподававший в Казанском университете, автор первой татарской азбуки.",guide:"🎙 «Хальфин — первый татарский преподаватель Казанского университета»."},
-  {id:"ilminsky",title:"Улица Ильминского",name:"Николай Иванович Ильминский",years:"1822–1891",meta:"Кировский район",desc:"Педагог и востоковед, основатель Казанской учительской семинарии.",guide:"🎙 «Ильминский основал Казанскую учительскую семинарию, готовившую учителей для школ»."}
-];
-
-const heroesTt = [
-  {id:"lobachevsky",title:"Лобачевский урамы",name:"Николай Иванович Лобачевский",years:"1792–1856",meta:"Үзәк · Лобачевский скверы һәм КФУ",desc:"Неевклид геометриясен төзүче һәм Казан университетының легендар ректоры.",guide:"🎙 «Маршрутны Лобачевский урамыннан башлыйбыз. Нәкъ биредә, Казан үзәгендә, ул гомерен багышлаган университет урнашкан»."},
-  {id:"butlerov",title:"Бутлеров урамы",name:"Александр Михайлович Бутлеров",years:"1828–1886",meta:"КГМУ медицина корпуслары районы",desc:"Бөек рус химигы, органик химия теориясенә нигез салучы.",guide:"🎙 «Бутлеров химик төзелеш теориясен төзегән, ул органик матдәләр төзелешен аңлаткан»."},
-  {id:"zinin",title:"Зинин урамы",name:"Николай Николаевич Зинин",years:"1812–1880",meta:"Ершов һәм Вишневский урамнары арасында",desc:"Беренче тапкыр синтетик анилин алган — бу дарулар һәм буяулар сәнәгатенә башлангыч биргән.",guide:"🎙 «Зинин реакциясе синтетик буяулар һәм дарулар юлын ачты»."},
-  {id:"bekhterev",title:"Бехтерев урамы",name:"Владимир Михайлович Бехтерев",years:"1857–1927",meta:"Тарихи үзәк",desc:"Күренекле табиб һәм галим, Казанда кеше миен өйрәнүче беренче лаборатория ачкан.",guide:"🎙 «Бехтерев ми һәм психиканы өйрәнгән, аның Казандагы лабораториясе Россиядә беренче булган»."},
-  {id:"arbuzov",title:"Академик Арбузов урамы",name:"Александр Ерминингельдович Арбузов",years:"1877–1968",meta:"Совет районы",desc:"Фосфорорганик кушылмалар химиясенә нигез салучы, Казан химия мәктәбен саклаучы.",guide:"🎙 «Арбузов Казан химия мәктәбен үстергән, аның исеме Совет районындагы урамга бирелгән»."},
-  {id:"zavoisky",title:"Академик Завойский урамы",name:"Евгений Константинович Завойский",years:"1907–1976",meta:"Идел буе районы",desc:"Хәзерге МРТ аппаратына нигез салган ачыш ясаган.",guide:"🎙 «Завойский электрон парамагнит резонансын ачкан — ул МРТ нигезе»."},
-  {id:"nasyri",title:"Каюм Насыри урамы",name:"Каюм Насыри",years:"1825–1902",meta:"Иске Татар бистәсе · Каюм Насыри музее",desc:"Татар галиме-энциклопедист, мәгърифәтче, туган телдә беренче дәреслекләр авторы.",guide:"🎙 «Каюм Насыри — беренче татар дәреслекләрен төзегән мәгърифәтче»."},
-  {id:"mardzhani",title:"Шиһабетдин Мәрҗани урамы",name:"Шиһабетдин Мәрҗани",years:"1818–1889",meta:"Түбән Кабан күле яр буе",desc:"Татар тарихчысы, фәлсәфәче һәм мәгариф реформаторы.",guide:"🎙 «Мәрҗани — тарихчы һәм фәлсәфәче, аның хезмәтләре Казаннан еракта да билгеле»."},
-  {id:"tolstoy",title:"Толстой урамы",name:"Лев Николаевич Толстой",years:"1828–1910",meta:"Үзәк · Л. Н. Толстой скверы",desc:"Казан университетында укыган, крестьян балалары өчен мәктәп ачкан, «Әлифба» язган.",guide:"🎙 «Толстой Казанда укыган, иң мөһиме — ул крестьян балалары өчен мәктәп ачкан һәм «Әлифба» язган»."},
-  {id:"khalfin",title:"Ибраһим Хәлфин урамы",name:"Ибраһим Хәлфин",years:"1778–1829",meta:"Киров районы",desc:"Казан университетында укыткан беренче татар галиме, беренче татар әлифбасы авторы.",guide:"🎙 «Хәлфин — Казан университетының беренче татар укытучысы»."},
-  {id:"ilminsky",title:"Ильминский урамы",name:"Николай Иванович Ильминский",years:"1822–1891",meta:"Киров районы",desc:"Педагог һәм шәркыятьче, Казан укытучылар семинариясенә нигез салучы.",guide:"🎙 «Ильминский Казан укытучылар семинариясенә нигез салган, ул мәктәпләр өчен укытучылар әзерләгән»."}
-];
-
-const translations = {
-  ru: {
-    badge: "Заочная виртуальная экскурсия",
-    title: "Улицы Казани, названные в честь великих педагогов, просветителей и учёных",
-    subtitle: "Нажмите на улицу в маршруте — откроется карточка героя. Кнопка «Назад к маршруту» вернёт список.",
-    authors: "Авторы: Файзрахманов Султан, Ткаченко Иван · Гимназия №102 им. М.С. Устиновой · Казань, 2026",
-    nav_intro: "О проекте",
-    nav_route: "Маршрут",
-    nav_portfolio: "Портфель",
-    nav_reviews: "Отзывы",
-    intro_title: "📌 О проекте",
-    intro_text: "Виртуальная заочная экскурсия по улицам Казани, названным в честь 11 выдающихся педагогов, просветителей и учёных. Сайт адаптирован для компьютеров и смартфонов.",
-    goal_label: "Цель:",
-    goal_text: "познакомиться с жизнью, педагогической деятельностью и научным наследием выдающихся наставников Казани, а также изучить историю улиц, названных в их честь.",
-    route_title: "🧭 Маршрут экскурсии (11 остановок)",
-    btn_back: "← Назад к маршруту",
-    portfolio_title: "🎒 Портфель экскурсовода",
-    pf1: "Портреты 11 героев экскурсии",
-    pf2: "Интерактивные панорамы улиц Казани (Яндекс Карты)",
-    pf3: "Скриншот главной страницы и меню навигации",
-    pf4: "Презентация и мультимедийные материалы",
-    reviews_title: "💬 Отзывы о сайте",
-    btn_review: "Оставить отзыв",
-    form_title: "Добавить отзыв",
-    ph_name: "Ваше имя",
-    ph_text: "Напишите отзыв...",
-    btn_send: "Отправить",
-    footer: "© 2026 Виртуальная экскурсия «Учёные и учителя Казани» · Гимназия №102",
-    loading: "Загрузка отзывов...",
-    empty: "Пока нет отзывов. Будьте первым!",
-    err_fill: "Пожалуйста, введите имя и текст отзыва.",
-    sending: "Отправка...",
-    sent_ok: "Спасибо! Ваш отзыв сохранён.",
-    sent_err: "Не удалось отправить отзыв. Проверьте подключение."
+const mediaData = {
+  lobachevsky: {
+    photo: "https://sites.google.com/sitesv-images-rt/APXyLQeWCUTyGZuj56ljL7adQ2YeL5DP3flOQSni4e-e07Kq4SdmUUlgmo-b3_eQ-fdDbsfuv_91rx_oNOer_1dIW9HdGDUJ5haoOC9dYcef9cv6SLrihDX1crzAxLnOIwBg3u4c9mR7UbDW3i7z-XQczNmZf5JJVznmcBB8EObBpBYYcBiNlX4wajk_fdDG_QkrR3GF-YHfuz9-jRWLfIzL5Vq6ejy_UMTMed9USeDW=w1280",
+    pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.119819%2C55.792030&mode=usermaps&panorama%5Bdirection%5D=129.096452%2C-17.998250&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.120066%2C55.792309&panorama%5Bspan%5D=101.079272%2C60.000000&source=constructorLink&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=20"
   },
-  tt: {
-    badge: "Читтән торып виртуаль экскурсия",
-    title: "Бөек педагоглар, мәгърифәтчеләр һәм галимнәр хөрмәтенә аталган Казан урамнары",
-    subtitle: "Маршруттагы урамга басыгыз — шәхес карточкасы ачылыр. «Маршрутка кире кайту» төймәсе исемлеккә кайтара.",
-    authors: "Авторлар: Фәйзрахманов Солтан, Ткаченко Иван · М.С. Устинова исемендәге 102 нче гимназия · Казан, 2026",
-    nav_intro: "Проект турында",
-    nav_route: "Маршрут",
-    nav_portfolio: "Портфель",
-    nav_reviews: "Фикерләр",
-    intro_title: "📌 Проект турында",
-    intro_text: "11 күренекле педагог, мәгърифәтче һәм галим хөрмәтенә аталган Казан урамнары буенча виртуаль экскурсия. Сайт компьютерлар һәм смартфоннар өчен яраклаштырылган.",
-    goal_label: "Максат:",
-    goal_text: "Казанның күренекле остазларының тормышы, педагогик эшчәнлеге һәм фәнни мирасы белән танышу, шулай ук алар хөрмәтенә аталган урамнар тарихын өйрәнү.",
-    route_title: "🧭 Экскурсия маршруты (11 тукталыш)",
-    btn_back: "← Маршрутка кире кайту",
-    portfolio_title: "🎒 Экскурсовод портфеле",
-    pf1: "Экскурсиянең 11 герое портретлары",
-    pf2: "Казан урамнарының интерактив панорамалары (Яндекс Карталар)",
-    pf3: "Баш бит һәм навигация менюсы скриншоты",
-    pf4: "Презентация һәм мультимедиа материаллар",
-    reviews_title: "💬 Сайт турында фикерләр",
-    btn_review: "Фикер калдыру",
-    form_title: "Фикер өстәү",
-    ph_name: "Сезнең исемегез",
-    ph_text: "Фикерегезне языгыз...",
-    btn_send: "Җибәрү",
-    footer: "© 2026 «Казан галимнәре һәм укытучылары» виртуаль экскурсиясе · 102 нче гимназия",
-    loading: "Фикерләр йөкләнә...",
-    empty: "Әлегә фикерләр юк. Беренче булыгыз!",
-    err_fill: "Зинһар, исемегезне һәм фикер текстын языгыз.",
-    sending: "Җибәрелә...",
-    sent_ok: "Рәхмәт! Сезнең фикер сакланды.",
-    sent_err: "Фикерне җибәреп булмады. Элемтәне тикшерегез."
-  }
-};
-
-let currentLang = 'ru';
-let selectedRating = 5;
-let activeHeroId = null;
-
-function getHeroes() {
-  return currentLang === 'tt' ? heroesTt : heroes;
-}
-
-function renderRoute() {
-  const list = document.getElementById('routeList');
-  const data = getHeroes();
-  list.innerHTML = data.map((h, i) => `
-    <li class="stop">
-      <div class="stop-number">${i + 1}</div>
-      <a class="stop-link" onclick="openHero('${h.id}')">
-        <div class="stop-title">${h.title}</div>
-        <div class="stop-meta">📍 ${h.meta}</div>
-        <div class="stop-text">${h.desc}</div>
-      </a>
-    </li>
-  `).join('');
-}
-
-function openHero(id) {
-  activeHeroId = id;
-  const data = getHeroes();
-  const h = data.find(x => x.id === id);
-  if (!h) return;
-  const portraitLabel = currentLang === 'tt' ? 'Портрет' : 'Портрет';
-  const panoText = currentLang === 'tt'
-    ? `Панорама: ${h.title} (монда Яндекс-панорама урнаштырылган)`
-    : `Панорама: ${h.title} (здесь встроена Яндекс-панорама)`;
-
-  document.getElementById('heroContent').innerHTML = `
-    <div class="hero-card">
-      <div class="portrait">${portraitLabel}<br>${h.name.split(' ')[0]}</div>
-      <div>
-        <h3>${h.name}</h3>
-        <div class="meta">📅 ${h.years} · 📍 ${h.title}</div>
-        <div class="desc">${h.desc}</div>
-        <div class="guide">${h.guide}</div>
-        <div class="panorama"><span>🌍</span><div>${panoText}</div></div>
-      </div>
-    </div>
-  `;
-  document.getElementById('route').style.display = 'none';
-  document.getElementById('heroView').classList.add('active');
-  window.scrollTo({top: document.getElementById('heroes').offsetTop - 60, behavior: 'smooth'});
-}
-
-function backToRoute() {
-  activeHeroId = null;
-  document.getElementById('heroView').classList.remove('active');
-  document.getElementById('route').style.display = 'block';
-  window.scrollTo({top: document.getElementById('route').offsetTop - 60, behavior: 'smooth'});
-}
-
-function setLang(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
-  document.getElementById('btn-tt').classList.toggle('active', lang === 'tt');
-
-  const dict = translations[lang];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (dict[key]) el.textContent = dict[key];
-  });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    const key = el.getAttribute('data-i18n-placeholder');
-    if (dict[key]) el.placeholder = dict[key];
-  });
-
-  renderRoute();
-  if (activeHeroId) openHero(activeHeroId);
-  loadReviews();
-}
-
-function initRating() {
-  const stars = document.querySelectorAll('#rating .star');
-  const updateStars = (val, isHover = false) => {
-    stars.forEach(s => {
-      const v = Number(s.dataset.value);
-      s.classList.toggle(isHover ? 'hover' : 'active', v <= val);
-    });
-  };
-  stars.forEach(star => {
-    star.addEventListener('mouseenter', () => updateStars(Number(star.dataset.value), true));
-    star.addEventListener('mouseleave', () => {
-      stars.forEach(s => s.classList.remove('hover'));
-    });
-    star.addEventListener('click', () => {
-      selectedRating = Number(star.dataset.value);
-      updateStars(selectedRating, false);
-    });
-  });
-}
-
-function escapeHtml(str) {
-  return String(str || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-async function loadReviews() {
-  const box = document.getElementById('reviewsList');
-  const dict = translations[currentLang];
-  box.innerHTML = `<div class="empty">${dict.loading}</div>`;
-
-  try {
-    const res = await fetch(API_URL);
-    const data = await res.json();
-    const items = Array.isArray(data) ? data : (data.reviews || data.data || []);
-
-    if (!items.length) {
-      box.innerHTML = `<div class="empty">${dict.empty}</div>`;
-      return;
-    }
-
-    box.innerHTML = items.map(r => {
-      const rating = Math.min(5, Math.max(1, Number(r.rating || r.stars || 5)));
-      const starsStr = '★'.repeat(rating) + '☆'.repeat(5 - rating);
-      const dateStr = r.date ? new Date(r.date).toLocaleDateString(currentLang === 'tt' ? 'tt-RU' : 'ru-RU') : '';
-      return `
-        <div class="review">
-          <div class="name">
-            <span>${escapeHtml(r.name || 'Гость')}</span>
-            <span class="stars">${starsStr}</span>
-          </div>
-          <div class="text">${escapeHtml(r.text || r.comment || '')}</div>
-          ${dateStr ? `<div class="date">${escapeHtml(dateStr)}</div>` : ''}
-        </div>
-      `;
-    }).join('');
-  } catch (e) {
-    box.innerHTML = `<div class="empty">${dict.empty}</div>`;
-  }
-}
-
-async function addReview() {
-  const dict = translations[currentLang];
-  const nameInput = document.getElementById('name');
-  const textInput = document.getElementById('text');
-  const btn = document.getElementById('sendBtn');
-
-  const name = nameInput.value.trim();
-  const text = textInput.value.trim();
-
-  if (!name || !text) {
-    alert(dict.err_fill);
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = dict.sending;
-
-  try {
-    await fetch(API_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        action: 'add',
-        name: name,
-        rating: selectedRating,
-        text: text,
-        date: new Date().toISOString()
-      })
-    });
-
-    nameInput.value = '';
-    textInput.value = '';
-    selectedRating = 5;
-    document.querySelectorAll('#rating .star').forEach(s => s.classList.add('active'));
-    alert(dict.sent_ok);
-    setTimeout(loadReviews, 800);
-  } catch (e) {
-    alert(dict.sent_err);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = dict.btn_send;
-  }
-}
-
-document.querySelectorAll('.nav-link').forEach(link => {
-  link.addEventListener('click', function() {
-    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-    this.classList.add('active');
-  });
-});
-
-renderRoute();
-initRating();
-loadReviews();
-</script>
-</body>
-</html>
+  butlerov: {
+    photo: "https://sites.google.com/sitesv-images-rt/APXyLQe6JdaRqNkQWvP9P5NCicEiGPRJAPZJvbaQmo46NdHulEz9k61IuFn6O_ZrqC39fmyuQ-JmASLHOJWRT07TUIZZDapPUgUX2iKLoQHjrtwYedEEiT730Cb44Cr8yTCXDZme49GD-5c1w2NWX6VlxtnNHcJIMO2UXCQqs0Yq4INOtosfmvULlLOVip5IeUXVZZuZddlqpcIcSX4T47UQ-L8Acd3jfXw2mnvNtqF8=w1280",
+    pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.129287%2C55.787414&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCggyMzk5MTk3MxJ30KDQvtGB0YHQuNGPLCDQoNC10YHQv9GD0LHQu9C40LrQsCDQotCw0YLQsNGA0YHRgtCw0L0gKNCi0LDRgtCw0YDRgdGC0LDQvSksINCa0LDQt9Cw0L3RjCwg0YPQu9C40YbQsCDQkdGD0YLQu9C10YDQvtCy0LAiCg23h0RCFU8nX0I%2C&panorama%5Bdirection%5D=109.951624%2C7.265622&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.128799%2C55.787361&panorama%5Bspan%5D=101.079272%2C60.000000&source=constructorLink&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=19.86"
+  },
+  zinin: {
+    photo: "https://sites.google.com/sitesv-images-rt/APXyLQdplHKFQPm0SeEFgRshbHC6mkVWJcfZ_G21nJ32PnKwm4mpIT-Tysz7sEN-P4oQtja5NMWjECDDLWS8VJ4WquMHSJIy5jW01T8rOeXfzj9QsRTdepEJdcmvFKZBegSOPEHc_19WcAiHVQTOCmjZeB9Dy_7xF4BehAfuhQoIGpxkv_HTrauXpz6KBN62ujHi-PfOLXU_8jlWgfPNRfngtk6LlbC4GEt1E-jrv3IYAss=w1280",
+    pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.156753%2C55.792049&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCggyMzk5MjQ4MhJx0KDQvtGB0YHQuNGPLCDQoNC10YHQv9GD0LHQu9C40LrQsCDQotCw0YLQsNGA0YHRgtCw0L0gKNCi0LDRgtCw0YDRgdGC0LDQvSksINCa0LDQt9Cw0L3RjCwg0YPQu9C40YbQsCDQl9C40L3QuNC90LAiCg1fn0RCFVQoX0I%2C&panorama%5Bdirection%5D=19.803657%2C-11.402648&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.156336%2C55.792099&panorama%5Bspan%5D=101.079272%2C60.000000&source=constructorLink&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=18.57"
+  },
+  bekhterev: {
+    photo: "https://sites.google.com/sitesv-images-rt/APXyLQepCD9FUZUzd-G02lBep38DBeUitf6N_NBQV3XBAqAcV0904kN_knR9xX9bImrT4LXtq7ovici_WN0zPrzep5bHKpvl3CTt_P5M2oh62uFcoQ9a0qKTFSZ7zeWJed94xLjOY37wViXeLOUSHFUCiEgJZxJ_mlWYXdtGxPrgY3sxLOoCGvESXXqPxyi4gIBhsrc8fVENorWEXeuae6gz5xJPylqomBDR3ZTSmT4a-gw=w1280",
+    pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.143398%2C55.789847&mode=search&panorama%5Bdirection%5D=63.259837%2C0.574975&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=49.143460%2C55.789826&panorama%5Bspan%5D=101.079272%2C60.000000&sctx=ZAAAAAgCEAAaKAoSCb6h8Nk6lkhAEYrIsIo35ktAEhIJSKmEJ%2FT6cz8RRiV1ApoIWz8iBgABAgMEBSgKOABAiJ0GSAFiPHJlbGV2X3Bpbl9zdWJ0aXRsZV9tdWx0aWNsYXNzPXBpbl9zdWJ0aXRsZV9tdWx0aWNsYXNzX2ZtbF92M2oCcnWdAc3MzD2gAQCoAQC9ASkeiBLCARyC8u34A%2FrLjIuDAeT6sNLcBtXx2cFu377e84QHggI60L%2FRgdC40YXQuNGH0LXRgdC60LDRjyDQsdC%2B0LvRjNC90LjRhtCwINCx0LXRhdGC0LXRgNC10LLQsIoCAJICAjQzmgIMZGVza3RvcC1tYXBz&sll=49.143928%2C55.789847&source=constructorLink&sspn=0.001743%2C0.000948&text=%D0%BF%D1%81%D0%B8%D1%85%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B1%D0%BE%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D0%B0%20%D0%B1%D0%B5%D1%85%D1%82%D0%B5%D1%80%D0%B5%D0%B2%D0%B0&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=18.96"
+  },
+  arbuzov: {
+    photo: "https://sites.google.com/sitesv-images-rt/APXyLQc88iPzRuaQCwRYvVuZs2idwTa5osojd7CezXVQV-x0Ck1OJ3FINEhSS3J7-WY0iqqMt3jV66K4K1McjgOOJz0tsP3eu3uyRfVKLW_01VyCglohpLj4y7y9K6TMAmoc9JdLWFAmJcuA2VsLaRq2M49_K_ZjY7n8lMYxonGRJLx3kzg8WEUj_yr1kYONpkCyoqR1ksWEcnr4beffOL28HAJuLCeT-ZFB2XlaY1cQ=w1280",
+    pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.187077%2C55.813900&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCgg1NjI5MjAwNBKLAdCg0L7RgdGB0LjRjywg0KDQtdGB0L_Rg9Cx0LvQuNC60LAg0KLQsNGC0LDRgNGB0YLQsNC9ICjQotCw0YLQsNGA0YHRgtCw0L0pLCDQmtCw0LfQsNC90YwsINGD0LvQuNGG0LAg0JDQutCw0LTQtdC80LjQutCwINCQ0YDQsdGD0LfQvtCy0LAsIDgiCg29vkRCFX1BX0I%2C&panorama%5Bdirection%5D=179.052714%2C8.225079&panorama%5Bfull%5D=true&panorama%5Bid%5D=1367150635_672584640_23_1720190461&panorama%5Bpoint%5D=49.186485%2C55.814230&panorama%5Bspan%5D=101.079272%2C60.000000&source=constructorLink&um=constructor%3Aec21b8deb6439232a6e958a26b2b860cb444d99909daf22d1f7c3fa0b5a0b240&z=18.07"
+  },
+  zavoisky: {
+    photo: "https://sites.google.com/sitesv-images-rt/APXyLQfLm7W6438uKalJqtgR2RXv4QuBNyCxcdYxFcLYmZWiTPbAtCuQkrs1wO_4q4nx1eSkpuxKyG91KsJRcX3IJ3DeEOpvypkMCmbArRib-CgM2h7JEIBBRW7GDmshwXESUAKDI-U5rIRUhlcyuPmlU90UoxwVsWYD0M0Ht_N2uS24_2bUbfQZQXHP9BFoT09jPfThwqzUF3Z_MRy8o3by1gSYvXJngnAQyZsl2QFcrm4=w1280",
+    pano: "https://yandex.ru/map-widget/v1/?l=stv%2Csta&ll=49.240954%2C55.758084&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCggyMzk5MTUyNhKMAdCg0L7RgdGB0LjRjywg0KDQtdGB0L_Rg9Cx0LvQuNC60LAg0KLQsNGC0LDRgNGB0YLQsNC9ICjQotCw0YLQsNGA0YHRgtCw0L0pLCDQmtCw0LfQsNC90YwsINGD0LvQuNGG0LAg0JDQutCw0LTQtdC80LjQutCwINCX0LDQstC
